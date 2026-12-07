@@ -183,6 +183,7 @@ function pintarPanel(data) {
     document.getElementById("donut-libres").textContent = `${fmtInt(m.boletosRestantes)} libres`;
 
     // Tabla inventario
+    // Tabla inventario
     const tbody = document.getElementById("tabla-inventario-body");
     const inv = data.inventario || [];
     if (!inv.length) {
@@ -190,9 +191,12 @@ function pintarPanel(data) {
         return;
     }
 
+    const estadosPorEvento = Object.fromEntries(eventos.map(ev => [String(ev.id), ev.estadoEvento]));
+
     tbody.innerHTML = inv.map(b => {
         const pctB = Number(b.porcentaje || 0);
-        const pillClass = b.estado === "AGOTADO" ? "pill-agotado" : (b.estado === "POCOS BOLETOS" ? "pill-pocos" : "pill-disponible");
+        const estadoFinal = estadosPorEvento[String(b.eventoId)] === "AGOTADO" ? "AGOTADO" : b.estado;
+        const pillClass = estadoFinal === "AGOTADO" ? "pill-agotado" : (estadoFinal === "POCOS BOLETOS" ? "pill-pocos" : "pill-disponible");
         return `
             <tr>
                 <td>
@@ -213,7 +217,7 @@ function pintarPanel(data) {
                     <div class="text-right text-xs mt-1 ${pctB >= 100 ? "text-light-gray" : "text-pink fw-bold"}">${Math.round(pctB)}%</div>
                 </td>
                 <td><strong>$${fmtDec(b.ingresoGenerado)}</strong><br><span class="text-xs text-light-gray">MXN</span></td>
-                <td><span class="pill ${pillClass}">● ${escapar(b.estado)}</span></td>
+                <td><span class="pill ${pillClass}">● ${escapar(estadoFinal)}</span></td>
                 <td class="table-actions">
                     <a href="form-evento.html?id=${b.eventoId}&paso=3" title="Editar boletos del evento"><i class="fas fa-pen"></i></a>
                     <a href="#" data-csv-evento="${b.eventoId}" title="Descargar reporte de este evento"><i class="fas fa-download"></i></a>
@@ -233,13 +237,7 @@ function pintarPanel(data) {
         });
     });
 
-    const estadosPorEvento = Object.fromEntries(eventos.map(ev => [String(ev.id), ev.estadoEvento]));
-
-    tbody.innerHTML = inv.map(b => {
-        const pctB = Number(b.porcentaje || 0);
-        const estadoFinal = estadosPorEvento[String(b.eventoId)] === "AGOTADO" ? "AGOTADO" : b.estado;
-        const pillClass = estadoFinal === "AGOTADO" ? "pill-agotado" : (estadoFinal === "POCOS BOLETOS" ? "pill-pocos" : "pill-disponible");
-    })
+    
 }
 
 function escapar(str) {
