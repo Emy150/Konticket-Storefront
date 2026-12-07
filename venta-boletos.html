@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Venta de Boletos</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-lateral.css">
+    <link rel="stylesheet" href="css/venta-boletos.css">
+    <link rel="stylesheet" href="css/mapa-venta.css">
+    <script type="module" src="js/pages/venta-boletos.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+
+<header class="main-header">
+    <div class="header-logo">
+        <a href="index.html">
+            <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+        </a>
+    </div>
+
+    <form class="buscador" id="header-search-form" action="index.html" method="get" role="search">
+        <span class="icono-buscador">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </span>
+        <input type="text" name="q" id="input-buscador" class="input-buscador" placeholder="Buscar eventos, artistas..." aria-label="Buscar" maxlength="80" autocomplete="off">
+    </form>
+
+    <nav class="categorias-nav">
+        <a href="index.html?q=Música" class="categoria-link">Música</a>
+        <a href="index.html?q=Festivales" class="categoria-link">Festivales</a>
+        <a href="index.html?q=Indie Rock" class="categoria-link">Indie Rock</a>
+        <a href="index.html?q=Electrónica" class="categoria-link">Electrónica</a>
+    </nav>
+
+    <div class="acciones-usuario">
+        <button type="button" class="accion-btn notificaciones-btn" aria-label="Notificaciones" popovertarget="panel-notificaciones">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </button>
+        <div id="panel-notificaciones" class="panel-notificaciones" popover>
+            <strong>Notificaciones</strong>
+            <span>No tienes notificaciones nuevas.</span>
+        </div>
+
+        <a href="mis-boletos.html" class="accion-btn ticket-btn" aria-label="Mis entradas" title="Mis boletos">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <line x1="6" y1="6" x2="6" y2="18"></line>
+                <line x1="18" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </a>
+
+        <label for="profile-menu-toggle" class="accion-btn perfil-btn" aria-label="Mi Perfil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </label>
+    </div>
+</header>
+
+<label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+<aside class="perfil-sidebar">
+    <div class="auth-guest-card" id="sidebar-guest-card">
+        <div class="guest-header">
+            <div class="guest-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="info-invitado">
+                <span class="titulo-invitado">¡Bienvenido!</span>
+                <span class="subtitulo-invitado">Accede a tus entradas y perfil</span>
+            </div>
+        </div>
+        <a href="login.html" class="btn-sidebar-login">
+            <span>INICIAR SESIÓN</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+        </a>
+    </div>
+
+    <div class="user-card" id="sidebar-user-card" hidden>
+        <div class="user-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+        <div class="info-usuario">
+            <span class="nombre-usuario" id="sidebar-user-name">Usuario</span>
+            <span class="rol-usuario" id="sidebar-user-role">Asistente</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="index.html" class="sidebar-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span>Explorar Eventos</span>
+        </a>
+        <a href="mis-boletos.html" class="sidebar-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <line x1="6" y1="6" x2="6" y2="18"></line>
+                <line x1="18" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Mis Boletos</span>
+        </a>
+
+        <form id="sidebar-logout-form" class="form-cerrar-sesion" hidden>
+            <button type="submit" class="sidebar-item btn-cerrar-sesion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Cerrar Sesión</span>
+            </button>
+        </form>
+    </nav>
+</aside>
+
+<main class="ticket-sales-container">
+
+    <section class="event-banner">
+        <div class="event-main-info">
+            <div class="event-badges" id="event-badges">
+                <span class="badge-pill badge-green-outline">VERIFICACIÓN OFICIAL KONTICKET</span>
+                <span class="badge-pill badge-gray" id="evento-categoria">EVENTO</span>
+            </div>
+            <h1 class="event-title" id="evento-nombre">Cargando evento...</h1>
+            <p class="event-lineup" id="evento-lineup" hidden></p>
+            <div class="event-meta">
+                <span id="evento-fecha">📅 Fecha</span>
+                <span id="evento-lugar">📍 Lugar</span>
+            </div>
+        </div>
+        <div class="timer-card">
+            <span class="timer-label" id="evento-precio-label">BOLETOS DESDE</span>
+            <span class="timer-clock" id="evento-precio-minimo">$0 MXN</span>
+        </div>
+    </section>
+
+    <div class="sales-content-grid">
+
+        <div class="left-column">
+
+            <div class="sales-card" id="seleccion">
+                <div class="map-header">
+                    <h2 id="titulo-mapa">Elige tus Boletos</h2>
+                    <p id="subtitulo-mapa">Selecciona una zona disponible.</p>
+                </div>
+
+                <div class="aviso-venta" id="aviso-venta" hidden></div>
+
+                <figure class="croquis-evento" id="croquis-wrapper" hidden>
+                    <a id="croquis-link" href="#" target="_blank" rel="noopener">
+                        <img id="croquis-img" src="" alt="Croquis del recinto">
+                    </a>
+                    <figcaption>Croquis del recinto (referencia). Haz clic para verlo completo.</figcaption>
+                </figure>
+
+                <div class="filter-pills" id="filter-pills" hidden></div>
+
+                <div class="mapa-recinto-wrapper" id="mapa-recinto-wrapper" hidden>
+                    <div class="tooltip-zona" id="tooltipZona"></div>
+                    <svg class="mapa-recinto" viewBox="0 0 900 520" role="img" aria-label="Mapa de zonas del recinto">
+                        <rect x="10" y="10" width="880" height="500" rx="150" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+                        <g fill="#D1D5DB">
+                            <path d="M150,40 L250,25 L250,88 L172,98 Z"/>
+                            <path d="M58,165 Q80,110 140,70 L168,110 Q128,140 116,178 Z"/>
+                            <rect x="40" y="198" width="72" height="124" rx="14"/>
+                            <path d="M58,355 Q80,410 140,450 L168,410 Q128,380 116,342 Z"/>
+                            <path d="M150,480 L250,495 L250,432 L172,422 Z"/>
+                        </g>
+                        <rect x="170" y="175" width="85" height="170" rx="10" fill="#111827"/>
+                        <text x="212" y="260" fill="#FFFFFF" font-size="15" text-anchor="middle" transform="rotate(-90 212 260)" dominant-baseline="middle">ESCENARIO</text>
+
+                        <g class="zona-mapa" data-zona="ZONA_FAN_SILLAS">
+                            <rect x="265" y="158" width="175" height="204" fill="#7C3AED"/>
+                            <text x="352" y="250" fill="#FFFFFF" font-size="17" text-anchor="middle">ZONA FAN</text>
+                            <text x="352" y="274" fill="#FFFFFF" font-size="17" text-anchor="middle">SILLAS</text>
+                        </g>
+                        <g class="zona-mapa" data-zona="ZONA_FAN_PIE">
+                            <rect x="440" y="158" width="255" height="204" fill="#F5C542"/>
+                            <text x="567" y="266" fill="#FFFFFF" font-size="17" text-anchor="middle">ZONA FAN PIE</text>
+                        </g>
+                        <g class="zona-mapa" data-zona="PALCO_VIP">
+                            <rect x="276" y="100" width="218" height="22" rx="3" fill="#F97316"/>
+                            <rect x="276" y="398" width="218" height="22" rx="3" fill="#F97316"/>
+                        </g>
+                        <text x="385" y="143" fill="#111827" font-size="12" text-anchor="middle">PALCO VIP</text>
+                        <text x="385" y="390" fill="#111827" font-size="12" text-anchor="middle">PALCO VIP</text>
+
+                        <g class="zona-mapa" data-zona="PALCO_ORO">
+                            <rect x="508" y="100" width="186" height="22" rx="3" fill="#10B981"/>
+                            <rect x="508" y="398" width="186" height="22" rx="3" fill="#10B981"/>
+                        </g>
+                        <text x="590" y="143" fill="#111827" font-size="12" text-anchor="middle">PALCO ORO</text>
+                        <text x="590" y="390" fill="#111827" font-size="12" text-anchor="middle">PALCO ORO</text>
+
+                        <g class="zona-mapa" data-zona="LATERAL_AZUL">
+                            <rect x="265" y="22" width="232" height="66" rx="6" fill="#60A5FA"/>
+                            <rect x="265" y="432" width="232" height="66" rx="6" fill="#60A5FA"/>
+                            <text x="381" y="60" fill="#FFFFFF" font-size="13" text-anchor="middle">LATERAL AZUL</text>
+                            <text x="381" y="470" fill="#FFFFFF" font-size="13" text-anchor="middle">LATERAL AZUL</text>
+                        </g>
+                        <g class="zona-mapa" data-zona="LATERAL_CAFE">
+                            <rect x="505" y="22" width="215" height="66" rx="6" fill="#5B3A29"/>
+                            <rect x="505" y="432" width="215" height="66" rx="6" fill="#5B3A29"/>
+                            <text x="612" y="60" fill="#FFFFFF" font-size="13" text-anchor="middle">LATERAL CAFÉ</text>
+                            <text x="612" y="470" fill="#FFFFFF" font-size="13" text-anchor="middle">LATERAL CAFÉ</text>
+                        </g>
+                        <g class="zona-mapa" data-zona="PREFERENTE">
+                            <path d="M712,100 L758,48 Q815,78 845,140 L780,160 Q760,124 712,100 Z" fill="#E11D74"/>
+                            <path d="M712,420 L758,472 Q815,442 845,380 L780,360 Q760,396 712,420 Z" fill="#E11D74"/>
+                            <text x="778" y="108" fill="#FFFFFF" font-size="11" text-anchor="middle" transform="rotate(45 778 108)">PREFERENTE</text>
+                            <text x="778" y="416" fill="#FFFFFF" font-size="11" text-anchor="middle" transform="rotate(-45 778 416)">PREFERENTE</text>
+                        </g>
+                        <g class="zona-mapa" data-zona="GENERAL">
+                            <rect x="772" y="166" width="74" height="188" rx="10" fill="#2563EB"/>
+                            <text x="809" y="260" fill="#FFFFFF" font-size="13" text-anchor="middle" transform="rotate(90 809 260)" dominant-baseline="middle">GENERAL</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="selected-zone-bar" id="barraZona" style="display: none;">
+                    <div class="zone-info-content">
+                        <div class="zone-icon" id="zonaIniciales">ZN</div>
+                        <div class="zone-details">
+                            <div class="zone-header-meta">
+                                <span class="zone-label-pink">ZONA SELECCIONADA</span>
+                                <span class="zone-label-sub" id="zonaFilas"></span>
+                                <span class="badge-pill badge-green-outline" id="zonaDisponibles"></span>
+                            </div>
+                            <div class="zone-main-title" id="zonaTitulo">Zona</div>
+                        </div>
+                    </div>
+                    <div class="zone-price-content">
+                        <span class="price-base-label">PRECIO BASE</span>
+                        <div class="price-base-amount" id="zonaPrecio">$0 MXN</div>
+                    </div>
+                </div>
+
+                <p class="zona-placeholder" id="zonaPlaceholder">Elige una zona o tipo de boleto para continuar.</p>
+
+                <div class="seat-legend" id="leyendaAsientos" style="display: none;">
+                    <div class="legend-items-group">
+                        <div class="legend-item"><span class="dot dot-gray"></span> Disponible</div>
+                        <div class="legend-item"><span class="dot dot-blue"></span> Ocupado</div>
+                        <div class="legend-item"><span class="dot dot-pink"></span> Seleccionado</div>
+                    </div>
+                    <div class="legend-hint" id="legend-hint">💬 Haz clic para agregar o quitar asientos</div>
+                </div>
+
+                <div class="seats-matrix-container" id="matrizAsientos"></div>
+
+                <div class="selected-summary-bar">
+                    <div class="selected-tags-group" id="etiquetasAsientos">
+                        <span class="summary-label" id="etiquetaResumen">Seleccionados:</span>
+                        <span class="tag-pink" id="contadorBoletos">0 boletos</span>
+                    </div>
+                    <div class="reservation-status">🔒 Tus asientos se confirman al completar el pago</div>
+                </div>
+            </div>
+
+            <div class="sales-card">
+                <div class="mini-cards-header">
+                    <span class="mini-cards-title" id="mini-cards-title">🎟️ Tipos de Boleto</span>
+                    <span class="mini-cards-capacity" id="mini-cards-capacity">Boletos disponibles: 0</span>
+                </div>
+                <div class="mini-cards-grid" id="mini-cards-grid"></div>
+            </div>
+
+        </div>
+
+        <div class="right-column">
+            <form id="seat-selection-form" class="purchase-sidebar-card">
+
+                <div class="sidebar-title">
+                    <span>Detalles del Asiento & Compra</span>
+                    <span class="ticket-icon">🎟️</span>
+                </div>
+
+                <div class="stage-view-preview">
+                    <div class="stage-view-overlay">
+                        <div class="preview-tag">VISTA SIMULADA AL ESCENARIO</div>
+                        <div class="preview-subtext" id="display-visibilidad">Elige una zona</div>
+                    </div>
+                </div>
+
+                <table class="purchase-details-list">
+                    <tbody>
+                    <tr>
+                        <td>Ubicación</td>
+                        <td id="display-ubicacion">—</td>
+                    </tr>
+                    <tr>
+                        <td>Fila Activa</td>
+                        <td class="text-pink" id="display-fila">—</td>
+                    </tr>
+                    <tr>
+                        <td>Números de Asientos</td>
+                        <td id="display-asientos">—</td>
+                    </tr>
+                    <tr>
+                        <td>Tipo de Entrada</td>
+                        <td class="text-green">Boleto Digital QR</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="quantity-selector-row">
+                    <span>Cantidad de Boletos:</span>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" id="btn-qty-minus" aria-label="Quitar boleto">-</button>
+                        <span class="qty-count" id="display-cantidad">0</span>
+                        <button type="button" class="qty-btn" id="btn-qty-plus" aria-label="Agregar boleto">+</button>
+                    </div>
+                </div>
+
+                <div class="price-breakdown-list">
+                    <div class="breakdown-row">
+                        <span>Precio Base (<span id="display-qty-sub">0</span> boletos x <span id="display-precio">$0</span>)</span>
+                        <span id="display-subtotal">$0.00 MXN</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Cargos por Servicio Konticket (12%)</span>
+                        <span id="display-cargos">$0.00 MXN</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>IVA (16%)</span>
+                        <span id="display-iva">$0.00 MXN</span>
+                    </div>
+                    <div class="breakdown-row highlight-free">
+                        <span>Procesamiento Seguro y Emisión</span>
+                        <span>GRATIS</span>
+                    </div>
+                </div>
+
+                <div class="total-checkout-box">
+                    <div class="total-label">TOTAL FINAL</div>
+                    <div class="total-price-amount" id="display-total">$0.00 MXN</div>
+                </div>
+
+                <button type="submit" class="btn-primary-checkout" id="btn-continuar" disabled>
+                    CONTINUAR COMPRA (<span id="btn-qty-text">0</span> BOLETOS) ➔
+                </button>
+
+                <div class="guarantee-box">
+                    <strong>🛡 GARANTÍA 100% OFICIAL KONTICKET</strong>
+                    <p>Entradas digitales con código QR. Cada asiento solo puede venderse una vez.</p>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="sales-footer">
+    <div><strong>Konticket</strong> • © 2026 Konticket Live Entertainment Technologies. Todos los derechos reservados.</div>
+</footer>
+
+</body>
+</html>

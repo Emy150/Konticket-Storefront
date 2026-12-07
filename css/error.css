@@ -1,0 +1,75 @@
+/* Página de error (error.html). Usa las fuentes y variables de header.css */
+
+body {
+    background-color: #F3F3F8;
+}
+
+.error-container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.error-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(10, 21, 71, 0.08);
+}
+
+.error-codigo {
+    display: block;
+    font-family: var(--font-display, sans-serif);
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-accent, #E6005C);
+    margin-bottom: 16px;
+}
+
+.error-titulo {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 24px;
+    color: var(--color-primary, #0A1547);
+    margin: 0 0 10px;
+}
+
+.error-texto {
+    font-family: var(--font-body, sans-serif);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6B7280;
+    margin: 0 0 28px;
+}
+
+.error-acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.error-btn-primario,
+.error-btn-secundario {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: var(--font-heading, sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.error-btn-primario {
+    background: var(--color-accent, #E6005C);
+    color: #FFFFFF;
+}
+
+.error-btn-secundario {
+    background: #F3F3F8;
+    color: var(--color-primary, #0A1547);
+}

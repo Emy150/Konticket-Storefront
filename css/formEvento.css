@@ -1,0 +1,391 @@
+/* Fuentes y variables de marca: base.css (se carga antes que este archivo) */
+
+:root {
+    /* Mismo diseño que el resto del sitio: colores y fuentes de base.css */
+    --primary-color: var(--color-accent);
+    --bg-color: var(--color-bg-light);
+    --sidebar-bg: var(--color-white);
+    --text-dark: #1e1e2d;
+    --text-light: #7e8299;
+    --border-color: #e4e6ef;
+    --card-bg: var(--color-white);
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: var(--font-body);
+}
+
+body { 
+    background-color: var(--bg-color); 
+    color: var(--text-dark); 
+    overflow: hidden; 
+}
+
+/* ÁREA PRINCIPAL Y HEADER (MOBILE FIRST) */
+.main-content { 
+    height: 100vh; 
+    overflow-y: auto; 
+    overflow-x: hidden;
+    scroll-behavior: smooth; 
+}
+
+.main-header { 
+    background: #fff; 
+    padding: 12px 20px; 
+    border-bottom: 1px solid var(--border-color); 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+}
+
+.header-logo { display: flex; align-items: center; text-decoration: none; }
+.logo-img { height: 28px; width: auto; }
+
+/* Ocultos en celular para ahorrar espacio */
+.buscador, .categorias-nav { 
+    display: none; 
+}
+
+/* Iconos de usuario alineados a la derecha con espacio seguro */
+.acciones-usuario { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+    margin-left: auto; 
+}
+
+.accion-btn { 
+    background: none; 
+    border: none; 
+    color: var(--text-dark); 
+    cursor: pointer; 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+    transition: background 0.3s; 
+    margin-left: 5px; 
+}
+
+.accion-btn:hover { background: #f4f5f8; }
+.notificacion-seleccionada { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; }
+.cuenta-ticket { position: absolute; top: -2px; right: -2px; background: var(--primary-color); color: white; font-size: 10px; font-weight: bold; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* MENÚ LATERAL: usa el del fragmento del header (estilos en menu-lateral.css) */
+
+/* STEPPER Y FORMULARIO WIZARD (MOBILE FIRST) */
+.stepper-nav { 
+    display: flex; 
+    background: #fff; 
+    border-bottom: 1px solid var(--border-color); 
+    position: sticky; 
+    top: 0; 
+    z-index: 99; 
+    overflow-x: auto; 
+    white-space: nowrap; 
+    -webkit-overflow-scrolling: touch;
+}
+.stepper-nav::-webkit-scrollbar { display: none; } 
+
+.stepper-nav a { 
+    flex: 0 0 auto; 
+    padding: 12px 20px; 
+    text-decoration: none; 
+    color: var(--text-dark); 
+    border-right: 1px solid var(--border-color); 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+}
+.stepper-nav a .num { background: #eee; color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
+.step-text small { color: var(--text-light); font-size: 10px; }
+.step-text strong { font-size: 13px; }
+.stepper-nav a.activo { background: #fafafa; border-bottom: 3px solid var(--primary-color); }
+.stepper-nav a.activo .num { background: var(--primary-color); color: white; }
+
+.form-container { padding: 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
+.section-title { font-size: 18px; color: var(--text-dark); margin-bottom: 20px; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; display: inline-block;}
+
+.grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 15px; }
+
+.card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+.card h3 { font-size: 15px; margin-bottom: 15px; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #3f4254; }
+.form-group input[type="text"], .form-group input[type="number"], .form-group input[type="datetime-local"], .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; background: #f9f9f9; font-size: 14px; outline: none; }
+.form-group input:focus, .form-group select:focus { border-color: var(--primary-color); background: #fff;}
+
+.input-with-icon { position: relative; }
+.input-with-icon i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+.input-with-icon input { padding-left: 35px !important; }
+
+.upload-area { display: flex; flex-direction: column; gap: 15px; }
+.upload-box { flex: 1; border: 2px dashed var(--border-color); border-radius: 10px; padding: 25px 15px; text-align: center; background: #fafafa; position: relative; }
+.upload-box i { font-size: 20px; color: var(--text-light); margin-bottom: 10px; display: block; }
+.upload-box p { font-size: 12px; color: var(--text-light); font-weight: 500; }
+.upload-box input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+.preview-mockup { border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; text-align: center; }
+.mockup-img { width: 100%; height: 120px; background: #eee; border-radius: 8px; margin-bottom: 15px; }
+.mockup-tag { display: inline-block; background: #fdf2f6; color: var(--primary-color); padding: 4px 10px; border-radius: 20px; font-size: 11px; margin: 10px 0; font-weight: 600; }
+.mockup-btn { background: var(--primary-color); color: #fff; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+
+.fase-item, .ticket-type { border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: #fff; }
+.fase-item strong, .ticket-info h4 { font-size: 14px; color: var(--text-dark); margin-bottom: 3px; }
+.fase-item p, .ticket-info p { font-size: 11px; color: var(--text-light); }
+.active-badge { background: #e8fff3; color: #10b981; padding: 3px 8px; border-radius: 10px; font-size: 11px; }
+
+.financial-card { background: #1e1e2d; color: white; border: none; }
+.financial-card h3 { color: white; }
+.finance-block h2 { color: #10b981; font-size: 24px; }
+
+/* Lógica Wizard para formulario por pasos*/
+.step-section { display: none; }
+.step-section.activo { display: block; animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Botones de Navegación Móvil */
+.step-navigation { 
+    display: flex; 
+    flex-direction: column-reverse; 
+    gap: 15px; 
+    margin-top: 20px; 
+    padding-top: 20px; 
+    border-top: 1px solid var(--border-color); 
+}
+.btn-submit { background: var(--primary-color); color: #fff; padding: 14px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; width: 100%; text-align: center; }
+.btn-secondary { background: #f4f5f8; color: var(--text-dark); padding: 14px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; }
+
+
+/* MEDIA QUERIES (ESCALANDO A TABLET Y PC) */
+
+/* Tablet (Mínimo 768px) */
+@media (min-width: 768px) {
+    .main-header { padding: 15px 30px; }
+    .logo-img { height: 32px; }
+    
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .upload-area { flex-direction: row; }
+    
+    .fase-item, .ticket-type { flex-direction: row; align-items: center; justify-content: space-between; }
+    
+    .step-navigation { flex-direction: row; justify-content: space-between; }
+    .btn-submit, .btn-secondary { width: auto; padding: 12px 30px; }
+}
+
+/* Escritorio (Mínimo 1024px) */
+@media (min-width: 1024px) {
+    .main-header { 
+        padding: 15px 40px; 
+        flex-wrap: nowrap; 
+    }
+    
+    .logo-img { height: 32px; }
+
+    /* Buscador centrado y con márgenes para no chocar */
+    .buscador { 
+        display: block; 
+        position: relative; 
+        flex: 1; 
+        min-width: 250px;
+        max-width: 400px; 
+        margin: 0 30px; 
+    }
+    .icono-buscador { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-light); display: flex; }
+    .input-buscador { width: 100%; padding: 10px 10px 10px 40px; border: 1px solid var(--border-color); border-radius: 20px; background: #f9f9f9; outline: none; font-size: 14px; }
+    
+    /* Categorías separadas */
+    .categorias-nav { 
+        display: flex; 
+        align-items: center;
+        gap: 20px; 
+    }
+    
+    .categoria-link { 
+        text-decoration: none; 
+        color: var(--text-light); 
+        font-weight: 500; 
+        font-size: 14px; 
+        transition: color 0.3s;
+        margin-right: 15px; 
+        white-space: nowrap; 
+    }
+    .categoria-link:last-child { margin-right: 0; }
+    .categoria-link:hover, .categoria-link.activa { color: var(--primary-color); }
+    
+    .form-container { padding: 40px; }
+    .section-title { font-size: 22px; }
+    .grid-layout { grid-template-columns: 2fr 1fr; gap: 25px; }
+    
+    .stepper-nav { overflow-x: visible; }
+    .stepper-nav a { flex: 1; padding: 15px 30px; }
+    .stepper-nav a .num { width: 32px; height: 32px; font-size: 14px; }
+    .step-text small { font-size: 11px; }
+}
+
+/* Color verde para pasos completados */
+.stepper-nav a.completado { border-bottom: 3px solid #10b981; }
+.stepper-nav a.completado .num { background: #10b981; color: white; }
+
+/* ==========================================
+   NUEVOS ESTILOS: FASES Y BOLETOS (Paso 3)
+   ========================================== */
+.fases-scroll-container { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; }
+.fases-scroll-container::-webkit-scrollbar { height: 6px; }
+.fases-scroll-container::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+
+.fase-card { min-width: 220px; border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; background: #fff; }
+.fase-card.activa { border: 2px solid var(--primary-color); }
+.fase-header { display: flex; justify-content: space-between; align-items: center; }
+
+.toggle-box { background: #fdfafb; border: 1px solid #f3e8f5; border-radius: 10px; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+.icon-circle { width: 35px; height: 35px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+/* Switch CSS Puro */
+.switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(18px); }
+.slider.round { border-radius: 24px; }
+.slider.round:before { border-radius: 50%; }
+
+/* Botón Segmentado */
+.segmented-control { display: flex; background: #f4f5f8; border-radius: 8px; padding: 4px; }
+.segmented-control button { background: transparent; border: none; padding: 8px 15px; font-size: 12px; font-weight: bold; color: var(--text-light); border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.segmented-control button.active { background: #1e1e2d; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* Tarjeta Detallada de Boleto */
+.ticket-card-detailed { border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-bottom: 15px; background: #fff; }
+.ticket-card-detailed.alta-demanda { border: 1px solid var(--primary-color); position: relative; }
+.alta-demanda-badge { position: absolute; top: -10px; left: 20px; background: var(--primary-color); color: white; font-size: 9px; font-weight: bold; padding: 3px 8px; border-radius: 4px; }
+
+.ticket-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+.ticket-title-area { display: flex; gap: 12px; align-items: flex-start; }
+.ticket-icon { width: 40px; height: 40px; border-radius: 8px; background: #f4f5f8; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #5a32a3; font-weight: bold; }
+.ticket-card-detailed.alta-demanda .ticket-icon { background: #fdf2f6; color: var(--primary-color); }
+.ticket-price-area { text-align: right; }
+
+.ticket-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 15px 0; border-top: 1px dashed var(--border-color); border-bottom: 1px dashed var(--border-color); margin-bottom: 15px; }
+.stat-col span { display: block; font-size: 10px; color: var(--text-light); margin-bottom: 4px; }
+.stat-col strong { font-size: 13px; color: var(--text-dark); }
+
+.ticket-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-light); }
+.ticket-actions i { margin-left: 15px; cursor: pointer; transition: color 0.2s; font-size: 14px; }
+.ticket-actions i:hover { color: var(--text-dark); }
+
+.btn-dashed-add { border: 2px dashed var(--border-color); background: #fafafa; border-radius: 10px; padding: 15px; text-align: center; color: var(--text-dark); font-weight: bold; cursor: pointer; width: 100%; transition: all 0.2s; font-size: 13px; }
+.btn-dashed-add:hover { border-color: var(--primary-color); color: var(--primary-color); background: #fdfafb; }
+
+
+
+/* VISTA PREVIA (PASO 1), MODALIDAD (PASO 3) Y RESUMEN FINAL (PASO 4) */
+.mockup-img { background-size: cover; background-position: center; }
+.preview-descripcion { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+.preview-detalle { font-size: 12px; color: var(--text-dark); margin-bottom: 12px; }
+.aviso-modalidad { display: flex; gap: 10px; align-items: flex-start; background: #fdf2f6; color: var(--text-dark); border: 1px solid #f8c9d9; border-radius: 8px; padding: 12px 15px; font-size: 12px; margin: -10px 0 20px; }
+.aviso-modalidad i { color: var(--primary-color); margin-top: 2px; }
+.resumen-fila { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; }
+.resumen-fila span { color: var(--text-light); }
+.resumen-fila strong { text-align: right; word-break: break-word; }
+.resumen-boletos { list-style: none; margin-top: 10px; font-size: 12px; color: var(--text-dark); }
+.resumen-boletos li { padding: 4px 0; }
+.resumen-aviso { font-size: 12px; color: var(--primary-color); margin-top: 8px; }
+
+/* --- Edición de eventos y zonas del mapa numerado --- */
+.form-container > form > .aviso-modalidad { margin: 0 0 16px; }
+.aviso-error { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.aviso-error i { color: #e11d48; }
+
+.croquis-actual { margin-top: 12px; text-align: center; }
+.croquis-actual img { max-width: 100%; max-height: 160px; border-radius: 8px; border: 1px solid var(--border-color); }
+.croquis-actual small { display: block; font-size: 11px; color: var(--text-light); margin-top: 4px; }
+.nota-croquis { font-size: 11px; color: var(--text-light); margin-top: 12px; line-height: 1.5; }
+
+.panel-mapa { margin-bottom: 20px; }
+.panel-mapa-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.table-zonas-wrapper { overflow-x: auto; }
+.tabla-zonas { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tabla-zonas th { text-align: left; font-size: 10px; letter-spacing: 0.5px; color: var(--text-light); text-transform: uppercase; padding: 8px; border-bottom: 1px solid var(--border-color); }
+.tabla-zonas td { padding: 10px 8px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.tabla-zonas small { display: block; font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.tabla-zonas .zona-vendidos { color: #3730a3; font-weight: 600; }
+.tabla-zonas input[type="number"], .tabla-zonas input[type="text"] { width: 100%; min-width: 90px; padding: 7px 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; }
+.tabla-zonas input:disabled { background: #f6f7f9; color: #b5b7c4; }
+.tabla-zonas input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary-color); cursor: pointer; }
+.fila-zona { opacity: 0.6; transition: opacity 0.2s ease; }
+.fila-zona.activa { opacity: 1; }
+.zona-nombre { display: flex; align-items: center; gap: 6px; }
+.color-zona { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ---Clases que antes eran estilos escritos dentro de formEvento.html y de form-evento.js--- */
+
+/* El atributo hidden debe ganarle al display de estas cajas (form-evento.js las muestra y oculta) */
+.aviso-modalidad[hidden],
+.panel-mapa[hidden],
+.form-desplegable[hidden],
+.ticket-card-detailed[hidden],
+#seccionTiposGenerales[hidden] { display: none; }
+
+.nombre-archivo { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+
+/* Encabezados de las secciones del Paso 3 */
+.encabezado-seccion { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+.titulo-seccion { font-size: 18px; margin-bottom: 4px; color: var(--text-dark); }
+.subtitulo-seccion { font-size: 12px; color: var(--text-light); }
+.badge-fases { background: #fdf2f6; color: var(--primary-color); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+
+/* Formularios desplegables (nueva fase / nuevo boleto) */
+.form-desplegable { border: 1px solid var(--border-color); }
+.form-fase { background: #fafafa; border-radius: 8px; padding: 15px; margin-top: 15px; }
+.form-boleto { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.acciones-form { display: flex; gap: 10px; justify-content: flex-end; }
+.acciones-form-boleto { margin-top: 15px; }
+.btn-compacto { padding: 8px 15px; width: auto; }
+.form-boleto .btn-compacto { padding: 10px 20px; }
+.btn-text { color: var(--primary-color); background: none; border: none; font-weight: 600; cursor: pointer; font-size: 13px; }
+
+/* Venta escalonada */
+.toggle-info { display: flex; gap: 15px; align-items: center; }
+.toggle-titulo { font-size: 13px; }
+.toggle-descripcion { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+/* Modalidad de asignación de espacios */
+.card-modalidad { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+.modalidad-titulo { font-size: 14px; }
+.modalidad-descripcion { font-size: 11px; color: var(--text-light); }
+.resumen-mapa { text-align: right; font-size: 12px; }
+
+/* Resumen de aforo y proyección (Entrada General) */
+.resumen-aforo { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; margin-bottom: 15px; background: #fafafa; }
+.resumen-aforo strong { font-size: 13px; }
+
+/* Tarjetas de tipo de boleto */
+.ticket-nombre { font-size: 14px; }
+.badge-activo { background: #fdf2f6; color: var(--primary-color); }
+.badge-vendidos { background: #eef2ff; color: #3730a3; }
+.badge-programada { color: var(--text-light); background: #eee; }
+.ticket-descripcion { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+.ticket-precio-etiqueta { font-size: 9px; color: var(--text-light); font-weight: bold; }
+.ticket-precio { font-size: 18px; font-weight: bold; color: var(--text-dark); }
+.ticket-precio-vip { color: var(--primary-color); }
+.ticket-precio-moneda { font-size: 11px; color: var(--text-light); }
+.texto-vip { color: var(--primary-color); font-weight: bold; }
+.ticket-actions i.accion-deshabilitada { opacity: 0.35; cursor: not-allowed; }
+
+/* Paso 4 */
+.estado-publicacion { margin-top: 15px; }
+.publish-descripcion { font-size: 13px; color: var(--text-light); margin-bottom: 15px; }

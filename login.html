@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Acceso de Fanáticos</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body class="auth-body">
+
+<header class="auth-header">
+    <div class="header-container">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+            </a>
+        </div>
+        <div class="header-nav">
+            <a href="index.html" class="nav-help">← Volver al catálogo</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-main-container">
+    <div class="auth-card">
+
+        <section class="auth-form-section">
+
+            <div class="badge-pill-pink">
+                <span class="dot-pink"></span> ACCESO DE FANÁTICOS
+            </div>
+
+            <h1 class="auth-title">Bienvenido de vuelta</h1>
+            <p class="auth-subtitle">Ingresa tus credenciales para acceder a tus boletos y eventos.</p>
+
+            <div class="social-buttons-grid">
+                <button type="button" class="btn-social" disabled title="Próximamente">
+                    Continuar con Google <span class="badge-proximamente">PRÓXIMAMENTE</span>
+                </button>
+                <button type="button" class="btn-social" disabled title="Próximamente">
+                    <span class="apple-icon"></span> Continuar con Apple <span class="badge-proximamente">PRÓXIMAMENTE</span>
+                </button>
+            </div>
+
+            <div class="auth-divider">
+                <span>O CON TU CORREO ELECTRÓNICO</span>
+            </div>
+
+            <form class="login-form" id="login-form">
+
+                <div id="alert-error" class="alert-error-box" hidden></div>
+                <div id="alert-success" class="alert-success-box" hidden></div>
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="emy@gmail.com"
+                               required
+                               maxlength="100"
+                               autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="••••••••"
+                               required
+                               maxlength="64"
+                               autocomplete="current-password">
+                        <button type="button" id="toggle-password" class="toggle-password" aria-label="Mostrar contraseña">👁</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember" name="remember" value="true">
+                        <span>¿Recordar mi sesión?</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btn-submit-login" class="btn-primary-submit">
+                        INICIAR SESIÓN ➔
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="form-footer-bar">
+                <p class="register-text">
+                    ¿Aún no tienes una cuenta? <a href="registro.html" class="register-link">Crear cuenta gratis</a>
+                </p>
+                <div class="encryption-pill">
+                    🛡 Cifrado 256-bit
+                </div>
+            </div>
+
+        </section>
+
+        <section class="auth-hero-section">
+            <div class="hero-top-meta">
+                <span class="badge-smart-access">🎟 Acceso Inteligente</span>
+                <span class="pass-brand">KONTICKET PASS</span>
+            </div>
+
+            <div class="hero-content">
+                <h2 class="hero-title">Tus mejores noches comienzan aquí.</h2>
+                <p class="hero-description">
+                    Olvídate de las clonaciones y la incertidumbre. Tu portal seguro para vivir la música al máximo.
+                </p>
+
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <div class="feature-icon-box">🎟</div>
+                        <div class="feature-info">
+                            <strong>Tus boletos siempre seguros</strong>
+                            <p>Código QR dinámico anti-captura de pantalla y blindado contra clonación.</p>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon-box">⚡</div>
+                        <div class="feature-info">
+                            <strong>Entrada express a recintos</strong>
+                            <p>Ingreso ágil sin filas ni necesidad de imprimir boletos físicos.</p>
+                        </div>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon-box">🎧</div>
+                        <div class="feature-info">
+                            <strong>Soporte para fanáticos</strong>
+                            <p>Asistencia directa y resolución de accesos 24/7 en cada evento.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="hero-stats-card">
+                <div class="stat-box">
+                    <div class="stat-number">250K+</div>
+                    <div class="stat-label">BOLETOS EMITIDOS</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-box">
+                    <div class="stat-number">0.0%</div>
+                    <div class="stat-label">TASA DE CLONACIÓN EN MÉXICO</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="auth-footer">
+    <div class="footer-ssl">
+        🔒 Entorno de acceso seguro con cifrado SSL
+    </div>
+    <div class="footer-legal">
+        <span>© 2026 Konticket Inc.</span>
+    </div>
+</footer>
+
+</body>
+</html>

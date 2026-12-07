@@ -1,0 +1,115 @@
+/* Página de ayuda, términos y privacidad (ayuda.html). Usa las fuentes y variables de header.css */
+
+body {
+    background-color: var(--color-bg-light);
+}
+
+.ayuda-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+    font-family: var(--font-body);
+    color: var(--color-text-main);
+}
+
+.ayuda-encabezado {
+    margin-bottom: 24px;
+}
+
+.ayuda-etiqueta {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--color-accent);
+}
+
+.ayuda-encabezado h1 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 28px;
+    margin: 6px 0 16px;
+}
+
+.ayuda-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ayuda-indice a {
+    background: var(--color-white);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #E5E7EB;
+}
+
+.ayuda-indice a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.ayuda-seccion {
+    background: var(--color-white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(10, 21, 71, 0.05);
+    scroll-margin-top: 90px; /* que el header fijo no tape el título al ir a #terminos */
+}
+
+.ayuda-seccion h2 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 20px;
+    margin: 0 0 14px;
+}
+
+.ayuda-seccion p,
+.ayuda-seccion li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-subtle);
+}
+
+.ayuda-seccion ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.ayuda-seccion a {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.ayuda-seccion details {
+    border-bottom: 1px solid #F1F1F5;
+    padding: 12px 0;
+    scroll-margin-top: 90px;
+}
+
+.ayuda-seccion details:last-of-type {
+    border-bottom: none;
+}
+
+.ayuda-seccion summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-text-dark);
+}
+
+.ayuda-seccion details p {
+    margin: 10px 0 0;
+}
+
+.ayuda-aviso {
+    background: #FFF0F5;
+    border: 1px solid #FFD6E8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--color-primary) !important;
+}

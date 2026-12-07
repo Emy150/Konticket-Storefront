@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Página de error de Konticket. Spring Boot la usa en lugar de la "Whitelabel Error Page"
+  para cualquier error (404, 403, 400, 500...). La variable ${status} trae el código.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Algo salió mal</title>
+    <!-- Fuentes y colores de marca compartidos (se carga antes que el CSS de la página) -->
+    <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css">
+    <link rel="stylesheet" th:href="@{/css/header.css}" href="/css/header.css">
+    <link rel="stylesheet" th:href="@{/css/error.css}" href="/css/error.css">
+    <!-- comun.js: buscador con sugerencias, menú lateral (Esc) y confirmaciones -->
+    <script th:src="@{/js/comun.js}" src="/js/comun.js" defer></script>
+</head>
+<body>
+
+    <!-- Checkbox oculto que controla el estado del menú -->
+    <input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+
+    <header th:replace="~{fragmentos/header :: main-header}"></header>
+
+    <label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+    <aside th:replace="~{fragmentos/header :: perfil-sidebar}"></aside>
+
+    <main class="error-container">
+        <section class="error-card">
+            <span class="error-codigo" th:text="${status != null ? status : 'Error'}">404</span>
+
+            <th:block th:if="${status == 404}">
+                <h1 class="error-titulo">No encontramos esta página</h1>
+                <p class="error-texto">Puede que el enlace esté mal escrito o que el evento ya no exista.</p>
+            </th:block>
+            <th:block th:if="${status == 403}">
+                <h1 class="error-titulo">No tienes acceso a esta sección</h1>
+                <p class="error-texto">Esta página es solo para organizadores. Si tienes una cuenta de organizador, inicia sesión con ella.</p>
+            </th:block>
+            <th:block th:if="${status == 400}">
+                <h1 class="error-titulo">No pudimos procesar la solicitud</h1>
+                <p class="error-texto">Algún dato de la dirección o del formulario no es válido. Regresa e inténtalo de nuevo.</p>
+            </th:block>
+            <th:block th:unless="${status == 404 or status == 403 or status == 400}">
+                <h1 class="error-titulo">Algo salió mal</h1>
+                <p class="error-texto">Tuvimos un problema al cargar esta página. Inténtalo de nuevo en unos minutos.</p>
+            </th:block>
+
+            <div class="error-acciones">
+                <a th:href="@{/eventos}" class="error-btn-primario">Ir a la cartelera</a>
+                <a th:href="@{/mis-boletos}" class="error-btn-secundario">Mis boletos</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

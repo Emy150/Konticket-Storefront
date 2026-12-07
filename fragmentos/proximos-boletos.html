@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Boletos de eventos que todavía no ocurren (lista de compras + pase digital del evento más cercano) -->
+<section id="fragment-proximos" class="tab-content-fragment" th:fragment="proximos-boletos">
+
+    <p class="wallet-vacio" th:if="${#lists.isEmpty(proximos)}">
+        No tienes boletos para eventos próximos. <a th:href="@{/eventos}">Explora la cartelera</a>
+    </p>
+
+    <div class="billetera-grid" th:unless="${#lists.isEmpty(proximos)}">
+
+        <div class="tickets-list">
+
+            <!-- Una tarjeta por compra; la primera es la que se muestra en el pase digital -->
+            <article class="ticket-item-card" th:each="c, st : ${proximos}" th:classappend="${st.first} ? 'active'">
+                <div class="ticket-item-top">
+                    <div class="badges-row">
+                        <span class="badge-status-pill" th:classappend="${st.first} ? 'badge-pink' : 'badge-gray'"
+                              th:text="${c.cantidad} + 'X ' + ${#strings.toUpperCase(c.zona)}">1X GENERAL</span>
+                        <span class="badge-status-pill badge-active-green">Confirmado</span>
+                    </div>
+                    <span class="badge-status-pill badge-navy" th:text="${c.textoDias}">EN 3 DÍAS</span>
+                </div>
+
+                <div class="ticket-item-body">
+                    <h2 class="ticket-item-title" th:text="${c.eventoNombre}">Evento</h2>
+                    <p class="ticket-item-datetime">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span th:text="${c.fechaCompleta} + ', ' + ${c.hora} + ' hrs'">Fecha</span>
+                    </p>
+                    <p class="ticket-item-venue" th:text="${c.lugar}">Lugar</p>
+                </div>
+
+                <div class="ticket-item-footer">
+                    <span class="ticket-order-ref" th:text="'Compra #' + ${c.codigoPedido}">Compra #KT-2026-XXXXXX</span>
+                    <a class="btn-select-ticket" th:href="@{/confirmacion-compra(id=${c.compraId})}">
+                        Ver boleto
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Pase digital del evento más cercano -->
+        <div class="digital-pass-card" th:if="${destacado != null}">
+            <div class="pass-header">
+                <span class="pass-category-tag" th:text="${destacado.eventoCategoria}">Categoría</span>
+                <h3 class="pass-event-title" th:text="${destacado.eventoNombre}">Evento</h3>
+                <p class="pass-artist-info" th:text="${destacado.eventoDescripcion}">Descripción</p>
+
+                <div class="pass-meta-grid">
+                    <div class="pass-meta-item">
+                        <small>Fecha</small>
+                        <strong th:text="${destacado.fechaCorta}">28 MAY 2026</strong>
+                    </div>
+                    <div class="pass-meta-item">
+                        <small>Hora</small>
+                        <strong th:text="${destacado.hora} + ' HRS'">20:00 HRS</strong>
+                    </div>
+                    <div class="pass-meta-item">
+                        <small>Venue</small>
+                        <strong th:text="${destacado.lugar}">Lugar</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-stub-divider">
+                <div class="ticket-stub-line"></div>
+            </div>
+
+            <div class="pass-body">
+                <div class="pass-status-row">
+                    <span class="badge-pill-soft" th:text="${destacado.cantidad} + (${destacado.cantidad == 1} ? ' boleto' : ' boletos')">1 boleto</span>
+                    <span class="badge-pill-navy" th:text="${#strings.toUpperCase(destacado.zona)}">ZONA</span>
+                    <span class="status-badge-live">
+                        <span class="pulse-dot"></span> <span th:text="${destacado.textoDias}">EN 3 DÍAS</span>
+                    </span>
+                </div>
+
+                <div class="qr-container">
+                    <span class="qr-code-title"
+                          th:text="${destacado.cantidad > 1} ? 'Boleto 1 de ' + ${destacado.cantidad} : 'Código de Acceso'">Código de Acceso</span>
+
+                    <!-- QR del primer boleto, generado en el servidor con QrSvg (los demás están en "Ver boleto completo") -->
+                    <div class="qr-box" th:utext="${destacado.qrSvg}"></div>
+
+                    <span class="qr-code-text" th:text="${destacado.codigoAcceso}">KT-2026-XXXXXX-ACC</span>
+
+                    <div class="qr-sync-row">
+                        <span th:text="'Pedido ' + ${destacado.codigoPedido}">Pedido</span>
+                        <span th:text="'$' + ${#numbers.formatDecimal(destacado.total, 1, 'COMMA', 2, 'POINT')} + ' MXN'">$0.00 MXN</span>
+                    </div>
+                </div>
+
+                <div class="pass-access-details">
+                    <div class="access-detail-box">
+                        <small>Zona</small>
+                        <strong th:text="${destacado.zona}">Zona</strong>
+                    </div>
+                    <div class="access-detail-box">
+                        <small>Asientos</small>
+                        <strong th:text="${destacado.asientos}">Admisión general</strong>
+                    </div>
+                    <div class="access-detail-box">
+                        <small>Titular</small>
+                        <strong th:text="${destacado.titular}">Titular</strong>
+                    </div>
+                </div>
+
+                <div class="pass-actions-row">
+                    <a class="btn-download-pdf" th:href="@{/confirmacion-compra(id=${destacado.compraId})}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                        <span th:text="${destacado.cantidad > 1} ? 'Ver los ' + ${destacado.cantidad} + ' boletos' : 'Ver boleto completo'">Ver boleto completo</span>
+                    </a>
+                </div>
+
+                <p class="pass-security-disclaimer">
+                    Presenta este código QR desde tu celular al ingresar al recinto. Cada boleto solo puede usarse una vez.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

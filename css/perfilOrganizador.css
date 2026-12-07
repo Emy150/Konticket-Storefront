@@ -1,0 +1,42 @@
+/* Perfil del organizador (perfilOrganizador.html). Usa las variables y tarjetas de panelOrganizador.css */
+
+.perfil-container { max-width: 1100px; }
+
+.perfil-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+
+/* Tarjeta de resumen */
+.perfil-resumen { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.perfil-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #fce7f3; color: var(--primary-color);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;
+}
+.perfil-nombre { margin: 0 !important; justify-content: center; }
+.perfil-dato {
+    width: 100%; margin-top: 14px; padding: 12px; border-radius: 10px;
+    background: var(--bg-color); display: flex; flex-direction: column; gap: 4px;
+}
+.perfil-dato strong { font-size: 22px; color: var(--text-dark); }
+.perfil-link { width: 100%; margin-top: 10px; text-decoration: none; display: inline-flex; justify-content: center; gap: 8px; }
+
+/* Formulario */
+.perfil-form .form-group input[type="email"],
+.perfil-form .form-group input[type="tel"],
+.perfil-form .form-group input[type="password"],
+.perfil-form .form-group input[type="date"] {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px;
+    background: #f9f9f9; font-size: 14px; outline: none;
+}
+.perfil-fila { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+.perfil-nota { font-size: 12px; color: var(--text-light); margin: -6px 0 22px; }
+.perfil-subtitulo { padding-top: 18px; border-top: 1px dashed var(--border-color); }
+.perfil-form .btn-submit { margin-top: 8px; }
+
+@media (min-width: 768px) {
+    .perfil-fila { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+    .perfil-grid { grid-template-columns: 300px 1fr; }
+}

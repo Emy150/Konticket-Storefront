@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Confirmación de Compra</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-lateral.css">
+    <link rel="stylesheet" href="css/confirmacion-pago.css">
+    <script type="module" src="js/pages/confirmacion.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+
+<header class="main-header">
+    <div class="header-logo">
+        <a href="index.html">
+            <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+        </a>
+    </div>
+
+    <form class="buscador" id="header-search-form" action="index.html" method="get" role="search">
+        <span class="icono-buscador">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </span>
+        <input type="text" name="q" id="input-buscador" class="input-buscador" placeholder="Buscar eventos, artistas..." aria-label="Buscar" maxlength="80" autocomplete="off">
+    </form>
+
+    <nav class="categorias-nav">
+        <a href="index.html?q=Música" class="categoria-link">Música</a>
+        <a href="index.html?q=Festivales" class="categoria-link">Festivales</a>
+        <a href="index.html?q=Indie Rock" class="categoria-link">Indie Rock</a>
+        <a href="index.html?q=Electrónica" class="categoria-link">Electrónica</a>
+    </nav>
+
+    <div class="acciones-usuario">
+        <button type="button" class="accion-btn notificaciones-btn" aria-label="Notificaciones" popovertarget="panel-notificaciones">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+        </button>
+        <div id="panel-notificaciones" class="panel-notificaciones" popover>
+            <strong>Notificaciones</strong>
+            <span>No tienes notificaciones nuevas.</span>
+        </div>
+
+        <a href="mis-boletos.html" class="accion-btn ticket-btn" aria-label="Mis entradas" title="Mis boletos">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <line x1="6" y1="6" x2="6" y2="18"></line>
+                <line x1="18" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </a>
+
+        <label for="profile-menu-toggle" class="accion-btn perfil-btn" aria-label="Mi Perfil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </label>
+    </div>
+</header>
+
+<label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+<aside class="perfil-sidebar">
+    <div class="auth-guest-card" id="sidebar-guest-card">
+        <div class="guest-header">
+            <div class="guest-avatar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="info-invitado">
+                <span class="titulo-invitado">¡Bienvenido!</span>
+                <span class="subtitulo-invitado">Accede a tus entradas y perfil</span>
+            </div>
+        </div>
+        <a href="login.html" class="btn-sidebar-login">
+            <span>INICIAR SESIÓN</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+        </a>
+    </div>
+
+    <div class="user-card" id="sidebar-user-card" hidden>
+        <div class="user-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+        <div class="info-usuario">
+            <span class="nombre-usuario" id="sidebar-user-name">Usuario</span>
+            <span class="rol-usuario" id="sidebar-user-role">Asistente</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="index.html" class="sidebar-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span>Explorar Eventos</span>
+        </a>
+        <a href="mis-boletos.html" class="sidebar-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <line x1="6" y1="6" x2="6" y2="18"></line>
+                <line x1="18" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>Mis Boletos</span>
+        </a>
+
+        <form id="sidebar-logout-form" class="form-cerrar-sesion" hidden>
+            <button type="submit" class="sidebar-item btn-cerrar-sesion">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Cerrar Sesión</span>
+            </button>
+        </form>
+    </nav>
+</aside>
+
+<main class="checkout-container">
+
+    <section class="checkout-stepper-bar">
+        <div class="stepper-steps">
+            <div class="step-item completed">
+                <span class="step-icon">✓</span>
+                <span class="step-label">1. Selección</span>
+            </div>
+            <div class="step-divider completed"></div>
+            <div class="step-item completed">
+                <span class="step-icon">✓</span>
+                <span class="step-label">2. Datos y Pago</span>
+            </div>
+            <div class="step-divider active"></div>
+            <div class="step-item active">
+                <span class="step-number">3</span>
+                <span class="step-label">3. Confirmación</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="confirmation-success-banner">
+        <div class="success-banner-left">
+            <div class="status-badge-container">
+                <div class="status-icon-circle">
+                    <span class="ticket-status-icon">🎟️</span>
+                    <span class="check-badge">✓</span>
+                </div>
+                <div class="status-text-content">
+                    <span class="pago-aprobado-pill">✓ PAGO APROBADO</span>
+                    <h1 class="success-title">¡Tu compra ha sido confirmada con éxito!</h1>
+                    <p class="success-subtext">
+                        Tus boletos quedaron registrados a nombre de
+                        <strong id="conf-email">correo@ejemplo.com</strong>.
+                        Guarda tu código de pedido para volver a consultarlos en Mis Boletos.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="success-banner-right">
+            <div class="order-code-box">
+                <span class="order-label">CÓDIGO DE PEDIDO</span>
+                <span class="order-number" id="conf-folio">KT-2026-XXXXXX</span>
+                <span class="order-timestamp" id="conf-fecha-compra">Hoy</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="confirmation-grid">
+
+        <div class="left-column">
+
+            <div class="sales-card">
+                <div class="card-title-header">
+                    <div class="title-with-icon">
+                        <span class="header-icon">🎟️</span>
+                        <h2>Detalle de la Reserva</h2>
+                    </div>
+                    <span class="badge-tickets-count" id="conf-cantidad-badge">0 Boletos Digitales</span>
+                </div>
+
+                <div class="reservation-event-card">
+                    <div class="event-thumb">
+                        <img id="conf-evento-img" src="img/default-event.jpg" alt="Evento" onerror="this.src='img/default-event.jpg'">
+                        <span class="live-tag" id="conf-evento-categoria">EVENTO</span>
+                    </div>
+                    <div class="event-info">
+                        <h3 class="event-name" id="conf-evento-nombre">Nombre del evento</h3>
+                        <p class="event-date-time" id="conf-evento-fecha">📅 Fecha</p>
+                    </div>
+                </div>
+
+                <div class="details-spec-grid">
+                    <div class="spec-item">
+                        <span class="spec-label">🏰 Recinto & Lugar</span>
+                        <strong class="spec-value" id="conf-evento-lugar">—</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span class="spec-label">💳 Pago</span>
+                        <strong class="spec-value" id="conf-total-pagado">$0.00 MXN</strong>
+                        <span class="spec-sub" id="conf-metodo-pago">Tarjeta de Crédito / Débito</span>
+                    </div>
+
+                    <div class="spec-item full-width highlight-spec">
+                        <span class="spec-label">🪑 Ubicación Asignada</span>
+                        <strong class="spec-value highlight-pink" id="conf-ubicacion">—</strong>
+                        <span class="spec-sub" id="conf-seccion">Zona</span>
+                    </div>
+
+                    <div class="spec-item full-width">
+                        <span class="spec-label">👤 Titular de la Compra</span>
+                        <strong class="spec-value" id="conf-titular-nombre">Nombre Completo</strong>
+                        <span class="spec-sub">Cada boleto tiene su propio código QR: compártelo con quien te acompañe para que entre con el suyo.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sales-card">
+                <div class="card-title-header simple-header">
+                    <div class="title-with-icon">
+                        <span class="header-icon">📥</span>
+                        <h2>Descarga tus boletos</h2>
+                    </div>
+                </div>
+                <div class="download-action-box">
+                    <button class="btn-download-pdf" type="button" id="btn-descargar-boletos">
+                        <span class="pdf-icon">📄</span>
+                        Descargar boletos en PDF
+                    </button>
+                    <p class="download-hint">
+                        Se abrirá la ventana de impresión: en «Destino» elige <strong>Guardar como PDF</strong>.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right-column">
+
+            <div class="tickets-stack" id="tickets-stack"></div>
+
+            <div class="confirmation-actions-list">
+                <a href="mis-boletos.html" class="btn-secondary-nav">
+                    <span>🎟️ Ir a Mis Boletos</span>
+                    <span class="arrow">›</span>
+                </a>
+                <a href="index.html" class="btn-secondary-nav">
+                    <span>🔍 Explorar más conciertos y eventos</span>
+                    <span class="arrow">›</span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<footer class="sales-footer">
+    <div><strong>Konticket</strong> • © 2026 Konticket Live Entertainment Technologies. Todos los derechos reservados.</div>
+</footer>
+
+</body>
+</html>

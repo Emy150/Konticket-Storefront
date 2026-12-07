@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Ayuda, Términos y Privacidad</title>
+    <!-- Fuentes y colores de marca compartidos (se carga antes que el CSS de la página) -->
+    <link rel="stylesheet" th:href="@{/css/base.css}" href="/css/base.css">
+    <link rel="stylesheet" th:href="@{/css/header.css}" href="/css/header.css">
+    <link rel="stylesheet" th:href="@{/css/ayuda.css}" href="/css/ayuda.css">
+    <script th:src="@{/js/comun.js}" src="/js/comun.js" defer></script>
+</head>
+<body>
+
+    <!-- Checkbox oculto que controla el estado del menú -->
+    <input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+
+    <header th:replace="~{fragmentos/header :: main-header}"></header>
+
+    <label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+    <aside th:replace="~{fragmentos/header :: perfil-sidebar}"></aside>
+
+    <main class="ayuda-container">
+
+        <header class="ayuda-encabezado">
+            <span class="ayuda-etiqueta">CENTRO DE AYUDA</span>
+            <h1>¿En qué te podemos ayudar?</h1>
+            <nav class="ayuda-indice">
+                <a href="#ayuda">Preguntas frecuentes</a>
+                <a href="#terminos">Términos del servicio</a>
+                <a href="#privacidad">Privacidad</a>
+            </nav>
+        </header>
+
+        <!-- Preguntas frecuentes (<details> se abre y cierra sin JavaScript) -->
+        <section id="ayuda" class="ayuda-seccion">
+            <h2>Preguntas frecuentes</h2>
+
+            <details>
+                <summary>¿Cómo compro boletos?</summary>
+                <p>Elige un evento en la cartelera, selecciona la zona (y tus asientos si la zona es numerada) y da clic en
+                    continuar. Captura tus datos y los de pago; al terminar verás tus boletos con su código QR.</p>
+            </details>
+
+            <details>
+                <summary>¿Cuánto tiempo tengo para pagar?</summary>
+                <p>Tienes 10 minutos desde que eliges tus boletos. Si el tiempo se acaba, regresarás a la selección para
+                    elegirlos de nuevo.</p>
+            </details>
+
+            <details>
+                <summary>¿Dónde veo mis boletos?</summary>
+                <p>En <a th:href="@{/mis-boletos}">Mis Boletos</a>. Si tienes cuenta, inicia sesión y ahí aparecen todas tus
+                    compras. Si compraste sin cuenta, búscalos con el correo y el código de pedido de tu confirmación.</p>
+            </details>
+
+            <details>
+                <summary>¿Necesito una cuenta para comprar?</summary>
+                <p>No. Pero si <a th:href="@{/registro}">creas una cuenta</a> con el mismo correo de tus compras, las verás
+                    todas juntas en Mis Boletos.</p>
+            </details>
+
+            <details id="contrasena">
+                <summary>Olvidé mi contraseña</summary>
+                <p>La recuperación de contraseña por correo estará disponible próximamente. Mientras tanto, puedes consultar
+                    tus compras en Mis Boletos con tu correo y el código de pedido.</p>
+            </details>
+
+            <details>
+                <summary>¿Cómo entro al evento?</summary>
+                <p>Cada boleto tiene su propio código QR. Preséntalo desde tu celular o impreso. Si compraste varios
+                    boletos, comparte a cada acompañante el suyo. Cada código solo sirve para una entrada.</p>
+            </details>
+
+            <details>
+                <summary>Soy organizador, ¿cómo publico un evento?</summary>
+                <p>Inicia sesión con tu cuenta de organizador y entra a "Crear Evento" en el menú. Desde tu panel puedes
+                    ver las ventas, el inventario y descargar el reporte.</p>
+            </details>
+        </section>
+
+        <section id="terminos" class="ayuda-seccion">
+            <h2>Términos del servicio</h2>
+            <p class="ayuda-aviso">Konticket es un proyecto académico: <strong>no se realizan cobros reales</strong> y los
+                datos de tarjeta no se envían a ningún banco.</p>
+            <ul>
+                <li>Los boletos se emiten a nombre del titular de la compra y cada código QR permite una sola entrada.</li>
+                <li>Los precios incluyen un cargo por servicio del 12% y el IVA del 16%, que se muestran antes de pagar.</li>
+                <li>Se pueden comprar hasta 8 boletos por compra.</li>
+                <li>Si un evento se cancela, el organizador es responsable de informar a los asistentes.</li>
+                <li>No se permite la reventa de boletos dentro de la plataforma.</li>
+            </ul>
+        </section>
+
+        <section id="privacidad" class="ayuda-seccion">
+            <h2>Aviso de privacidad</h2>
+            <ul>
+                <li><strong>Qué guardamos:</strong> nombre, correo electrónico y teléfono del titular, y los boletos que compra.</li>
+                <li><strong>Para qué:</strong> para emitir tus boletos, mostrártelos en Mis Boletos y que el organizador
+                    conozca las ventas de su evento.</li>
+                <li><strong>Tarjeta:</strong> los datos de la tarjeta solo se validan en tu navegador y no se guardan.</li>
+                <li><strong>Contraseñas:</strong> se guardan cifradas con BCrypt; nadie puede verlas.</li>
+                <li><strong>En tu navegador:</strong> los eventos que marcas como "Guardar" se quedan solo en tu navegador
+                    (localStorage), no en nuestro servidor.</li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>

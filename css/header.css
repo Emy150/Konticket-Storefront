@@ -1,0 +1,406 @@
+/* Fuentes y variables de marca: base.css (se carga antes que este archivo) */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+}
+
+.menu-toggle-checkbox {
+    display: none;
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-white);
+    padding: 12px 32px;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.header-logo .logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-light);
+    border-radius: 24px;
+    padding: 10px 18px;
+    flex: 1;
+    max-width: 440px;
+    gap: 10px;
+}
+
+.icono-buscador {
+    display: flex;
+    align-items: center;
+    color: #2b2b2b;
+}
+
+.input-buscador {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    color: var(--color-text-main);
+}
+
+.input-buscador::placeholder {
+    color: var(--color-text-muted);
+}
+
+.categorias-nav {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-light);
+    padding: 4px;
+    border-radius: 24px;
+    gap: 4px;
+}
+
+.categoria-link {
+    text-decoration: none;
+    color: #2c2c2e;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.categoria-link.active {
+    background-color: var(--color-white);
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.categoria-link:hover:not(.active) {
+    color: var(--color-accent);
+}
+
+.acciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accion-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-main);
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: opacity 0.2s ease;
+}
+
+.accion-btn:hover {
+    opacity: 0.85;
+}
+
+.notificaciones-btn {
+    padding: 6px;
+}
+
+.notificacion-seleccionada {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 9px;
+    height: 9px;
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-white);
+    border-radius: 50%;
+}
+
+.ticket-btn {
+    background-color: var(--color-bg-light);
+    border-radius: 20px;
+    padding: 6px 8px 6px 12px;
+    gap: 8px;
+}
+
+.cuenta-ticket {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-btn {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-overlay);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 998;
+    cursor: pointer;
+}
+
+.perfil-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100vh;
+    background-color: var(--color-white);
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.08);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-light);
+    padding: 10px 14px;
+    border-radius: 16px;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-usuario {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.nombre-usuario {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+}
+
+.rol-usuario {
+    font-size: 11px;
+    color: var(--color-text-subtle);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.user-selector-icon {
+    color: var(--color-text-subtle);
+    display: flex;
+    align-items: center;
+}
+
+.role-switcher {
+    display: flex;
+    background-color: var(--color-bg-light);
+    padding: 4px;
+    border-radius: 14px;
+}
+
+.role-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.role-tab.active {
+    background-color: var(--color-white);
+    color: var(--color-text-dark);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Menú de Navegación Lateral */
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    border-radius: 12px;
+    gap: 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.sidebar-item.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.sidebar-item.active svg {
+    stroke: var(--color-white);
+}
+
+.sidebar-item .badge {
+    margin-left: auto;
+    background-color: var(--color-bg-light);
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* Activación por Checkbox */
+.menu-toggle-checkbox:checked ~ .sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.menu-toggle-checkbox:checked ~ .perfil-sidebar {
+    transform: translateX(0);
+}
+
+/* Tarjeta de Invitado / Login en Sidebar */
+.auth-guest-card {
+    background: linear-gradient(145deg, #0A1547 0%, #162467 100%);
+    border-radius: 16px;
+    padding: 20px 16px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(10, 21, 71, 0.15);
+}
+
+.guest-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guest-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.info-invitado {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo-invitado {
+    font-family: 'Myriad Pro Bold', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.subtitulo-invitado {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+/* Botón Iniciar Sesión */
+.btn-sidebar-login {
+    background-color: #E6005C;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(230, 0, 92, 0.3);
+}
+
+.btn-sidebar-login:hover {
+    background-color: #C5004E;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(230, 0, 92, 0.4);
+}
+
+/* Subenlace Registrarse */
+.guest-register-hint {
+    font-size: 11px;
+    text-align: center;
+    color: #94A3B8;
+}
+
+.guest-register-hint a {
+    color: #E6005C;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.guest-register-hint a:hover {
+    text-decoration: underline;
+}

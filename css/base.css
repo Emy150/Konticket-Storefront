@@ -1,0 +1,175 @@
+/* =========================================================
+   BASE DE KONTICKET
+   Fuentes y variables de marca compartidas por todas las páginas.
+   Se carga antes que el CSS de cada página; cada página solo
+   redefine las variables que cambian en ella.
+   ========================================================= */
+
+/* FUENTE DISPLAY (MuseoModerno - Variable) */
+@font-face {
+    font-family: 'MuseoModerno';
+    src: url('../fonts/MuseoModerno-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MuseoModerno';
+    src: url('../fonts/MuseoModerno-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* FUENTE HEADLINE (Myriad Pro Bold) */
+@font-face {
+    font-family: 'Myriad Pro Bold';
+    src: url('../fonts/MYRIADPRO-BOLD.otf') format('opentype'),
+         url('../fonts/MYRIADPRO-BOLD.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* FUENTE CUERPO DE TEXTO Y DESCRIPCIONES (Montserrat - Variable) */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../fonts/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    /* --- Paleta Oficial de Marca (Konticket) --- */
+    --color-primary: #0A1547;        /* Azul Oscuro Primario */
+    --color-accent: #E6005C;         /* Rosa Neón de Acento / Destacado */
+    --color-accent-hover: #C5004E;   /* Hover para Botones */
+    --color-secondary-pink: #FFC0FE; /* Rosa Pastel Secundario */
+    --color-white: #FFFFFF;          /* Blanco Secundario */
+    --color-dark: #000000;           /* Negro / Colores de Estado */
+
+    /* --- Neutros y Superficies --- */
+    --color-bg-light: #F3F3F8;
+    --color-bg-hover: #F9FAFB;
+    --color-border: #E5E7EB;
+    --color-text-main: #1A1A1A;
+    --color-text-dark: #111827;
+    --color-text-muted: #8E8E93;
+    --color-text-subtle: #6B7280;
+    --color-overlay: rgba(0, 0, 0, 0.3);
+
+    /* --- Tipografías de Marca --- */
+    --font-display: 'MuseoModerno', sans-serif;
+    --font-heading: 'Myriad Pro Bold', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* =========================================================
+   COMPONENTES DEL HEADER COMPARTIDOS
+   (las páginas del organizador no cargan header.css, por eso van aquí)
+   ========================================================= */
+
+/* Panel de notificaciones (popover del botón de la campana) */
+.panel-notificaciones {
+    position: fixed;
+    inset: auto;
+    top: 70px;
+    right: 24px;
+    margin: 0;
+    width: 280px;
+    padding: 16px;
+    border: 1px solid #E4E6EF;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    font-size: 14px;
+    color: #1E1E2D;
+    background: var(--color-white);
+}
+
+.panel-notificaciones strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.panel-notificaciones span {
+    color: #7E8299;
+}
+
+/* "Cerrar Sesión" del menú lateral: un botón que se ve igual que los enlaces del menú */
+.form-cerrar-sesion {
+    margin: 0;
+}
+
+.btn-cerrar-sesion {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+/* Sugerencias del buscador del header (comun.js) */
+.buscador {
+    position: relative;
+}
+
+.sugerencias-buscador {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--color-white);
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(10, 21, 71, 0.12);
+    z-index: 1000;
+}
+
+.sugerencias-buscador a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--color-text-main);
+}
+
+.sugerencias-buscador a strong {
+    font-size: 14px;
+    color: var(--color-primary);
+}
+
+.sugerencias-buscador a span {
+    font-size: 12px;
+    color: var(--color-text-subtle);
+}
+
+.sugerencias-buscador a:hover,
+.sugerencias-buscador li.activa a {
+    background: var(--color-bg-light);
+}
+
+.sugerencias-buscador li.activa a strong {
+    color: var(--color-accent);
+}
+
+.sugerencia-vacia {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--color-text-subtle);
+}
