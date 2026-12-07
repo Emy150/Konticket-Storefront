@@ -1,6 +1,7 @@
 import { api } from "../services/api.js";
 import { guardarSesion } from "../services/storage.js";
 
+
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".toggle-password").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -75,4 +76,6 @@ async function manejarRegistro(e) {
     } finally {
         btn.disabled = false;
     }
+
 }
+

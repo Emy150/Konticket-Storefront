@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Konticket - Crear Evento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-lateral.css">
+    <link rel="stylesheet" href="css/formEvento.css">
+    <script type="module" src="js/pages/form-evento.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+<label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+<main class="main-content">
+    <header class="main-header">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="categorias-nav">
+            <a href="panel-organizador.html" class="categoria-link">Panel de Gestión</a>
+            <a href="form-evento.html" class="categoria-link activa">+ Crear Evento</a>
+            <a href="perfil-organizador.html" class="categoria-link">Mi Perfil</a>
+            <a href="index.html" class="categoria-link">Catálogo Público</a>
+        </nav>
+
+        <div class="acciones-usuario">
+            <label for="profile-menu-toggle" class="accion-btn perfil-btn" aria-label="Mi Perfil">
+                <i class="fas fa-user"></i>
+            </label>
+        </div>
+    </header>
+
+    <nav class="stepper-nav">
+        <a href="javascript:void(0)" id="nav-paso1" class="activo" data-step="1">
+            <span class="num">1</span>
+            <div class="step-text"><small>PASO 1</small><br><strong>Información Básica</strong></div>
+        </a>
+        <a href="javascript:void(0)" id="nav-paso2" data-step="2">
+            <span class="num">2</span>
+            <div class="step-text"><small>PASO 2</small><br><strong>Fecha y Recinto</strong></div>
+        </a>
+        <a href="javascript:void(0)" id="nav-paso3" data-step="3">
+            <span class="num">3</span>
+            <div class="step-text"><small>PASO 3</small><br><strong>Boletos y Aforo</strong></div>
+        </a>
+        <a href="javascript:void(0)" id="nav-paso4" data-step="4">
+            <span class="num">4</span>
+            <div class="step-text"><small>REVISIÓN FINAL</small><br><strong>Configuración</strong></div>
+        </a>
+    </nav>
+
+    <div class="form-container">
+        <form id="formEvento" enctype="multipart/form-data">
+            <input type="hidden" id="eventoId" name="id">
+
+            <div class="aviso-modalidad aviso-error" id="aviso-error" hidden>
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="texto-error"></span>
+            </div>
+
+            <div class="aviso-modalidad" id="aviso-edicion" hidden>
+                <i class="fas fa-pen"></i>
+                <span id="texto-edicion"></span>
+            </div>
+
+            <!-- PASO 1: INFO BÁSICA -->
+            <div id="paso1" class="step-section activo">
+                <h2 class="section-title">Paso 1: Información Básica</h2>
+                <div class="grid-layout">
+                    <div class="main-col">
+                        <div class="card">
+                            <h3><i class="fas fa-info-circle"></i> Detalles Generales del Evento</h3>
+                            <div class="form-group">
+                                <label for="nombre">Nombre oficial del evento *</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej. Festival Distorsión" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="descripcion">Descripción o Slogan del evento</label>
+                                <input type="text" id="descripcion" name="descripcion" placeholder="12 horas continuas de techno...">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="categoria">Categoría principal *</label>
+                                    <select id="categoria" name="categoria">
+                                        <option value="Música en Vivo / Festivales">Música en Vivo / Festivales</option>
+                                        <option value="Indie Rock">Indie Rock</option>
+                                        <option value="Electrónica">Electrónica</option>
+                                        <option value="Urbano">Urbano</option>
+                                        <option value="Arte y Teatro">Arte y Teatro</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nombreOrganizadorInput">Productora u organizador</label>
+                                    <input type="text" id="nombreOrganizadorInput" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3><i class="fas fa-image"></i> Arte y Material Multimedia</h3>
+                            <div class="upload-area">
+                                <div class="upload-box banner-box">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Banner Principal Hero (Horizontal 16:9) *</p>
+                                    <input type="file" name="imagenFile" id="imagenFile" accept="image/*">
+                                    <p id="nombreImagen" class="nombre-archivo"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-col">
+                        <div class="card preview-card">
+                            <h3>Vista Previa App Konticket</h3>
+                            <div class="preview-mockup">
+                                <div class="mockup-img" id="previewImagen"></div>
+                                <h4 id="previewNombre">[Nombre de tu Evento]</h4>
+                                <p id="previewDescripcion" class="preview-descripcion"></p>
+                                <span class="mockup-tag" id="previewCategoria">[Categoría]</span>
+                                <p id="previewDetalle" class="preview-detalle"></p>
+                                <div class="mockup-btn">Ver Boletos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-navigation">
+                    <div></div>
+                    <button type="button" class="btn-submit" data-next="2">Siguiente Paso <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- PASO 2: FECHA Y RECINTO -->
+            <div id="paso2" class="step-section">
+                <h2 class="section-title">Paso 2: Fecha y Recinto</h2>
+                <div class="grid-layout">
+                    <div class="main-col">
+                        <div class="card">
+                            <h3><i class="far fa-calendar-alt"></i> Modalidad y Calendario</h3>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="fechaHoraEvento">Fecha y Hora del Evento *</label>
+                                    <input type="datetime-local" id="fechaHoraEvento" name="fechaHoraEvento" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3><i class="fas fa-map-marker-alt"></i> Ubicación y Recinto Oficial</h3>
+                            <div class="form-group">
+                                <label for="lugar">Lugar del Evento *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="lugar" name="lugar" placeholder="Ej. Foro Pegaso, Toluca - CDMX" required>
+                                </div>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="capacidad">Capacidad Comercial Planeada</label>
+                                    <input type="number" id="capacidad" name="capacidad" placeholder="Ej. 8500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-col">
+                        <div class="card">
+                            <h3>Croquis del Recinto</h3>
+                            <div class="upload-box map-box">
+                                <i class="fas fa-map"></i>
+                                <p>Sube el mapa de zonas (Opcional)</p>
+                                <input type="file" name="croquisFile" id="croquisFile" accept="image/*">
+                                <p id="nombreCroquis" class="nombre-archivo"></p>
+                            </div>
+                            <div class="croquis-actual" id="croquisActualBox" hidden>
+                                <img id="croquisActualImg" alt="Croquis actual">
+                                <small>Croquis actual (sube otro para reemplazarlo)</small>
+                            </div>
+                            <p class="nota-croquis">
+                                Para eventos de <strong>Entrada General</strong> el croquis se muestra al comprador como referencia.
+                                Si en el Paso 3 eliges <strong>Mapa Numerado</strong>, se usa el mapa interactivo del recinto.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-navigation">
+                    <button type="button" class="btn-secondary" data-next="1"><i class="fas fa-arrow-left"></i> Volver</button>
+                    <button type="button" class="btn-submit" data-next="3">Siguiente Paso <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- PASO 3: BOLETOS Y AFORO -->
+            <div id="paso3" class="step-section">
+                <div class="grid-layout">
+                    <div class="main-col">
+                        <!-- Modalidad -->
+                        <div class="card mb-4 card-modalidad">
+                            <div>
+                                <strong class="modalidad-titulo">Modalidad de Asignación de Espacios</strong>
+                                <p class="modalidad-descripcion">Define el método de ingreso y acomodo para los asistentes.</p>
+                            </div>
+                            <div class="segmented-control" id="selectorModalidad">
+                                <button type="button" data-modalidad="GENERAL" class="active"><i class="fas fa-users"></i> Entrada General</button>
+                                <button type="button" data-modalidad="NUMERADO"><i class="fas fa-chair"></i> Mapa Numerado</button>
+                            </div>
+                            <input type="hidden" id="modalidadAsientos" name="modalidadAsientos" value="GENERAL">
+                        </div>
+
+                        <div id="avisoModalidad" class="aviso-modalidad" hidden>
+                            <i class="fas fa-info-circle"></i>
+                            <span>Con <strong>Mapa Numerado</strong> el comprador elige su zona en el mapa interactivo y después sus asientos.</span>
+                        </div>
+
+                        <!-- Zonas del Mapa Numerado -->
+                        <div id="panelMapa" class="card panel-mapa" hidden>
+                            <div class="panel-mapa-header">
+                                <div>
+                                    <h3 class="titulo-seccion">Zonas del Recinto</h3>
+                                    <p class="subtitulo-seccion">Plantilla: <strong id="nombrePlantillaMapa">Estadio</strong>. Activa las zonas que vas a vender y ponles precio.</p>
+                                </div>
+                                <div class="resumen-mapa">
+                                    <div><strong>Aforo del mapa:</strong> <span id="aforoMapa">0</span> lugares</div>
+                                    <div><strong>Proyección:</strong> <span id="proyeccionMapa">$0 MXN</span></div>
+                                </div>
+                            </div>
+                            <div class="table-zonas-wrapper">
+                                <table class="tabla-zonas">
+                                    <thead>
+                                        <tr>
+                                            <th>Vender</th>
+                                            <th>Zona</th>
+                                            <th>Lugares</th>
+                                            <th>Precio base (MXN)</th>
+                                            <th>Descripción / Beneficios</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyZonasMapa"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tipos de Boletos (Entrada General) -->
+                        <div id="seccionTiposGenerales">
+                            <div class="encabezado-seccion">
+                                <div>
+                                    <h3 class="titulo-seccion">Tipos de Boletos Configurados</h3>
+                                    <p class="subtitulo-seccion">Personaliza precios, aforos y beneficios por cada categoría de entrada.</p>
+                                </div>
+                            </div>
+
+                            <div class="card resumen-aforo">
+                                <div><strong>Aforo total asignado:</strong> <span id="totalAforo">0</span> boletos</div>
+                                <div><strong>Proyección de ingresos:</strong> <span id="totalProyeccion">$0 MXN</span></div>
+                            </div>
+
+                            <div id="listaBoletosVisual"></div>
+
+                            <div id="formNuevoBoleto" class="form-desplegable form-boleto" hidden>
+                                <h4 class="mb-3" id="tituloFormBoleto">Nuevo Tipo de Boleto</h4>
+                                <div class="grid-2">
+                                    <div class="form-group"><label>Nombre del Boleto</label><input type="text" id="tempTicketName" placeholder="Ej. Boleto General A"></div>
+                                    <div class="form-group"><label>Precio Base Promotor (MXN)</label><input type="number" id="tempTicketPrice" placeholder="Ej. 550"></div>
+                                    <div class="form-group"><label>Aforo Asignado</label><input type="number" id="tempTicketQty" placeholder="Ej. 4000"></div>
+                                    <div class="form-group"><label>Límite por persona</label><input type="number" id="tempTicketLimit" value="4"></div>
+                                </div>
+                                <div class="form-group"><label>Descripción / Beneficios</label><input type="text" id="tempTicketDesc" placeholder="Ej. Acceso a explanada principal..."></div>
+                                <div class="acciones-form acciones-form-boleto">
+                                    <button type="button" class="btn-outline btn-compacto" id="btnCancelarBoleto">Cancelar</button>
+                                    <button type="button" class="btn-submit btn-compacto" id="btnGuardarBoleto">Guardar Boleto</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-dashed-add" id="btnAbrirNuevoBoleto">
+                                <i class="fas fa-plus"></i> Agregar Nueva Categoría o Nivel de Boleto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-navigation">
+                    <button type="button" class="btn-secondary" data-next="2"><i class="fas fa-arrow-left"></i> Volver</button>
+                    <button type="button" class="btn-submit" data-next="4">Siguiente Paso <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- PASO 4: CONFIGURACIÓN -->
+            <div id="paso4" class="step-section">
+                <h2 class="section-title">Paso 4: Configuración y Publicación</h2>
+                <div class="grid-layout">
+                    <div class="main-col">
+                        <div class="card">
+                            <h3><i class="fas fa-credit-card"></i> Estado de Publicación</h3>
+                            <div class="form-group estado-publicacion">
+                                <label for="estadoEvento">Estado del Evento *</label>
+                                <select id="estadoEvento" name="estadoEvento">
+                                    <option value="DISPONIBLE">Público / Disponible para venta</option>
+                                    <option value="PAUSADO">Pausado (oculto del catálogo)</option>
+                                    <option value="AGOTADO">Agotado (visible, sin venta)</option>
+                                    <option value="CANCELADO" id="opcionCancelado" hidden>Cancelado</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-col">
+                        <div class="card publish-card">
+                            <h3>Resumen Final</h3>
+                            <p class="publish-descripcion" id="textoResumenIntro">Al publicar, el evento será creado en la base de datos de Konticket.</p>
+                            <div id="resumenFinal"></div>
+                            <div id="resumenAvisos"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-navigation">
+                    <button type="button" class="btn-secondary" data-next="3"><i class="fas fa-arrow-left"></i> Volver</button>
+                    <button type="submit" class="btn-submit" id="btnSubmitEvento"><i class="fas fa-rocket"></i> PUBLICAR EVENTO EN VIVO</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<aside class="perfil-sidebar">
+    <div class="user-card" id="sidebar-user-card">
+        <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+        <div class="info-usuario">
+            <span class="nombre-usuario" id="sidebar-user-name">Organizador</span>
+            <span class="rol-usuario" id="sidebar-user-role">Organizador</span>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="panel-organizador.html" class="sidebar-item"><i class="fas fa-chart-pie"></i> <span>Panel de Gestión</span></a>
+        <a href="form-evento.html" class="sidebar-item active"><i class="fas fa-plus-circle"></i> <span>Crear Evento</span></a>
+        <a href="perfil-organizador.html" class="sidebar-item"><i class="fas fa-id-card"></i> <span>Mi Perfil</span></a>
+        <a href="index.html" class="sidebar-item"><i class="fas fa-compass"></i> <span>Explorar Catálogo</span></a>
+        <form id="sidebar-logout-form" class="form-cerrar-sesion">
+            <button type="submit" class="sidebar-item btn-cerrar-sesion"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></button>
+        </form>
+    </nav>
+</aside>
+
+</body>
+</html>

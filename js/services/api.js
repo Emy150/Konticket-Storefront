@@ -103,5 +103,73 @@ export const api = {
 
     obtenerCompraPorFolio(folio) {
         return request(`/compras/${encodeURIComponent(folio)}`);
+    },
+
+    // --- Panel y Gestión de Organizador ---
+    obtenerPanelOrganizador(eventoId = "", dias = 30) {
+        const params = new URLSearchParams();
+        if (eventoId) params.set("eventoId", eventoId);
+        if (dias) params.set("dias", dias);
+        const query = params.toString();
+        return request(`/organizador/panel${query ? `?${query}` : ""}`);
+    },
+
+    async descargarReporteCsv(eventoId = "") {
+        const token = obtenerToken();
+        const params = new URLSearchParams();
+        if (eventoId) params.set("eventoId", eventoId);
+        const query = params.toString();
+        const response = await fetch(`${API_BASE_URL}/organizador/reporte.csv${query ? `?${query}` : ""}`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+        if (!response.ok) throw new Error("No se pudo descargar el reporte CSV.");
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `reporte-konticket-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    },
+
+    obtenerPerfilOrganizador() {
+        return request("/organizador/perfil");
+    },
+
+    actualizarPerfilOrganizador(datos) {
+        return request("/organizador/perfil", {
+            method: "PUT",
+            body: JSON.stringify(datos)
+        });
+    },
+
+    obtenerZonasMapa() {
+        return request("/organizador/zonas-mapa");
+    },
+
+    obtenerEventoOrganizador(id) {
+        return request(`/organizador/eventos/${id}`);
+    },
+
+    async guardarEventoOrganizador(formData) {
+        const token = obtenerToken();
+        const response = await fetch(`${API_BASE_URL}/organizador/eventos`, {
+            method: "POST",
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+            body: formData
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.error || data.mensaje || "Error al guardar el evento.");
+        }
+        return data;
+    },
+
+    eliminarEventoOrganizador(id) {
+        return request(`/organizador/eventos/${id}`, {
+            method: "DELETE"
+        });
     }
 };

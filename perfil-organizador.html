@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Perfil del Organizador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-lateral.css">
+    <link rel="stylesheet" href="css/panelOrganizador.css">
+    <link rel="stylesheet" href="css/perfilOrganizador.css">
+    <script type="module" src="js/pages/perfil-organizador.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+<label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+<main class="main-content">
+    <header class="main-header">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+            </a>
+        </div>
+        <nav class="categorias-nav">
+            <a href="panel-organizador.html" class="categoria-link">Panel de Gestión</a>
+            <a href="form-evento.html" class="categoria-link">+ Crear Evento</a>
+            <a href="perfil-organizador.html" class="categoria-link activa">Mi Perfil</a>
+            <a href="index.html" class="categoria-link">Catálogo Público</a>
+        </nav>
+        <div class="acciones-usuario">
+            <label for="profile-menu-toggle" class="accion-btn perfil-btn"><i class="fas fa-user"></i></label>
+        </div>
+    </header>
+
+    <div class="dashboard-container perfil-container">
+        <div class="dashboard-header-row">
+            <div class="title-block">
+                <span class="text-pink text-xs fw-bold">● CUENTA DE ORGANIZADOR</span>
+                <h1>Perfil del Organizador</h1>
+                <p class="text-light-gray text-sm">Tus datos de contacto y acceso a la plataforma.</p>
+            </div>
+        </div>
+
+        <div class="aviso-panel" id="aviso-perfil" hidden></div>
+
+        <div class="perfil-grid">
+            <aside class="card perfil-resumen">
+                <div class="perfil-avatar" id="avatar-inicial">O</div>
+                <h3 class="perfil-nombre" id="resumen-nombre">Organizador</h3>
+                <p class="text-sm text-light-gray" id="resumen-correo">correo@ejemplo.com</p>
+                <div class="perfil-dato">
+                    <span class="text-xs text-light-gray">EVENTOS REGISTRADOS</span>
+                    <strong id="resumen-total-eventos">0</strong>
+                </div>
+                <a class="btn-secondary perfil-link" href="panel-organizador.html"><i class="fas fa-chart-line"></i> Ir al Panel</a>
+            </aside>
+
+            <form class="card perfil-form" id="formPerfilOrganizador">
+                <h3><i class="fas fa-id-card"></i> Datos Personales</h3>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre o Productora *</label>
+                    <input type="text" id="nombre" required minlength="3" maxlength="50">
+                </div>
+
+                <div class="perfil-fila">
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico *</label>
+                        <input type="email" id="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento">
+                </div>
+
+                <h3 class="perfil-subtitulo"><i class="fas fa-lock"></i> Cambiar Contraseña</h3>
+                <p class="perfil-nota">Déjalo vacío si no deseas cambiar tu contraseña actual.</p>
+
+                <div class="form-group">
+                    <label for="nuevaContrasenia">Nueva Contraseña</label>
+                    <input type="password" id="nuevaContrasenia" minlength="8" maxlength="64" placeholder="Mínimo 8 caracteres">
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnGuardarPerfil"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<aside class="perfil-sidebar">
+    <div class="user-card" id="sidebar-user-card">
+        <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+        <div class="info-usuario">
+            <span class="nombre-usuario" id="sidebar-user-name">Organizador</span>
+            <span class="rol-usuario" id="sidebar-user-role">Organizador</span>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="panel-organizador.html" class="sidebar-item"><i class="fas fa-chart-pie"></i> <span>Panel de Gestión</span></a>
+        <a href="form-evento.html" class="sidebar-item"><i class="fas fa-plus-circle"></i> <span>Crear Evento</span></a>
+        <a href="perfil-organizador.html" class="sidebar-item active"><i class="fas fa-id-card"></i> <span>Mi Perfil</span></a>
+        <a href="index.html" class="sidebar-item"><i class="fas fa-compass"></i> <span>Explorar Catálogo</span></a>
+        <form id="sidebar-logout-form" class="form-cerrar-sesion">
+            <button type="submit" class="sidebar-item btn-cerrar-sesion"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></button>
+        </form>
+    </nav>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konticket - Panel Organizador & Estadísticas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-lateral.css">
+    <link rel="stylesheet" href="css/panelOrganizador.css">
+    <script type="module" src="js/pages/panel-organizador.js"></script>
+</head>
+<body>
+
+<input type="checkbox" id="profile-menu-toggle" class="menu-toggle-checkbox">
+<label for="profile-menu-toggle" class="sidebar-overlay"></label>
+
+<main class="main-content">
+    <header class="main-header">
+        <div class="header-logo">
+            <a href="index.html">
+                <img src="img/Logotipo_FullColor.svg" alt="Konticket" class="logo-img">
+            </a>
+        </div>
+
+        <nav class="categorias-nav">
+            <a href="panel-organizador.html" class="categoria-link activa">Panel de Gestión</a>
+            <a href="form-evento.html" class="categoria-link">+ Crear Evento</a>
+            <a href="perfil-organizador.html" class="categoria-link">Mi Perfil</a>
+            <a href="index.html" class="categoria-link">Catálogo Público</a>
+        </nav>
+
+        <div class="acciones-usuario">
+            <label for="profile-menu-toggle" class="accion-btn perfil-btn" aria-label="Mi Perfil">
+                <i class="fas fa-user"></i>
+            </label>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header-row">
+            <div class="title-block">
+                <span class="text-pink text-xs fw-bold">● CENTRO DE CONTROL OPERATIVO</span>
+                <h1 id="titulo-panel">Panel de Gestión</h1>
+                <p class="text-light-gray text-sm">Supervisión financiera en tiempo real, inventario de aforo y logística de taquilla.</p>
+            </div>
+
+            <div class="filters-block">
+                <div class="form-group-inline">
+                    <label for="filtroEvento">Evento Activo</label>
+                    <select id="filtroEvento">
+                        <option value="">Todos mis eventos</option>
+                    </select>
+                    <div class="acciones-evento" id="acciones-evento-seleccionado" hidden>
+                        <a class="link-editar-evento" id="link-editar-evento" href="#"><i class="fas fa-pen"></i> Editar este evento</a>
+                        <button type="button" class="link-eliminar-evento" id="btn-eliminar-evento"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                </div>
+                <div class="form-group-inline">
+                    <label for="filtroDias">Periodo</label>
+                    <select id="filtroDias">
+                        <option value="7">Últimos 7 días</option>
+                        <option value="30" selected>Últimos 30 días</option>
+                        <option value="90">Últimos 90 días</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="aviso-panel" id="aviso-panel" hidden></div>
+
+        <div class="staff-banner">
+            <div class="banner-info">
+                <div class="icon-box"><i class="fas fa-qrcode"></i></div>
+                <div>
+                    <h3 class="staff-titulo">Puertas y Accesos de Staff
+                        <span class="badge-soft" id="badge-proximo-evento">Cargando...</span>
+                    </h3>
+                    <p class="text-sm staff-descripcion">Descarga el reporte de ventas e inventario del evento seleccionado.</p>
+                </div>
+            </div>
+            <div class="banner-actions">
+                <button type="button" class="btn-pink-light" disabled title="Próximamente"><i class="fas fa-expand"></i> ESCÁNER QR (PRÓXIMAMENTE)</button>
+                <button type="button" class="btn-purple-dark" id="btn-descargar-csv"><i class="fas fa-download"></i> DESCARGAR REPORTE CSV</button>
+            </div>
+        </div>
+
+        <!-- Métricas -->
+        <div class="metrics-grid">
+            <div class="card metric-card">
+                <div class="metric-head">
+                    <span class="metric-title">INGRESOS TOTALES</span>
+                    <i class="fas fa-money-bill-wave text-pink"></i>
+                </div>
+                <h2 class="metric-value"><span id="metric-ingresos">$0</span> <small>MXN</small></h2>
+                <p class="metric-trend text-light-gray"><strong class="text-pink" id="metric-ventas-periodo">0</strong> boletos vendidos en los últimos <span id="metric-dias-label">30</span> días</p>
+            </div>
+
+            <div class="card metric-card">
+                <div class="metric-head">
+                    <span class="metric-title">BOLETOS VENDIDOS</span>
+                    <i class="fas fa-ticket-alt text-purple"></i>
+                </div>
+                <h2 class="metric-value">
+                    <span id="metric-vendidos">0</span>
+                    <span class="text-light-gray" id="metric-capacidad">/ 0</span>
+                </h2>
+                <div class="progress-bar-container mt-2">
+                    <div class="progress-fill bg-pink" id="metric-barra-ocupacion" style="width: 0%;"></div>
+                </div>
+                <div class="metric-foot mt-2">
+                    <span class="text-pink fw-bold text-xs" id="metric-porcentaje">0.0% capacidad ocupada</span>
+                    <span class="text-light-gray text-xs" id="metric-restantes">0 restantes</span>
+                </div>
+            </div>
+
+            <div class="card metric-card">
+                <div class="metric-head">
+                    <span class="metric-title">ASISTENCIA - CHECK-IN</span>
+                    <i class="fas fa-user-check text-gray"></i>
+                </div>
+                <h2 class="metric-value">0% <span class="text-light-gray text-sm" id="metric-checkin-sub">(0 / 0)</span></h2>
+                <p class="metric-trend text-light-gray mt-3">
+                    <span class="pulse-dot-yellow"></span>
+                    <span id="metric-puertas-texto">Sin eventos próximos</span>
+                </p>
+            </div>
+
+            <div class="card metric-card">
+                <div class="metric-head">
+                    <span class="metric-title">TICKET PROMEDIO</span>
+                    <i class="fas fa-chart-line text-pink"></i>
+                </div>
+                <h2 class="metric-value"><span id="metric-ticket-promedio">$0</span> <small>MXN</small></h2>
+                <p class="metric-trend text-light-gray mt-2" id="metric-tipo-top">Aún no hay ventas registradas</p>
+            </div>
+        </div>
+
+        <!-- Gráficas -->
+        <div class="charts-grid">
+            <div class="card chart-card">
+                <div class="chart-header">
+                    <div>
+                        <span class="text-pink text-xs fw-bold" id="curva-subtitulo">CURVA DE CONVERSIÓN</span>
+                        <h3>Ritmo de Venta de Boletos por Día</h3>
+                    </div>
+                </div>
+                <div class="line-chart-wrapper">
+                    <svg viewBox="0 0 800 250" preserveAspectRatio="none" class="svg-line-chart">
+                        <defs>
+                            <linearGradient id="grad-pink" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#e91e63" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#e91e63" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <path id="curva-area" d="M0,230 L800,230 L800,250 L0,250 Z" fill="url(#grad-pink)"/>
+                        <path id="curva-linea" d="M0,230 L800,230" fill="none" stroke="#e91e63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="text-xs text-light-gray mt-1 grafica-etiquetas" id="curva-etiquetas"></div>
+                <p id="curva-vacia" class="text-sm text-light-gray mt-2 text-center" hidden>
+                    Aún no hay ventas registradas en este periodo.
+                </p>
+            </div>
+
+            <div class="card chart-card">
+                <span class="text-pink text-xs fw-bold">AFORO</span>
+                <h3>Ocupación del Recinto</h3>
+                <div class="donut-chart-container">
+                    <div class="donut-chart" id="donut-ocupacion" style="background: conic-gradient(var(--primary-color) 0% 0%, #ececf3 0% 100%);">
+                        <div class="donut-inner">
+                            <span class="text-xs fw-bold text-light-gray">VENDIDO</span>
+                            <h2 class="sin-margen" id="donut-porcentaje">0.0%</h2>
+                            <span class="text-xs fw-bold text-pink" id="donut-libres">0 libres</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventario -->
+        <div class="inventory-section mt-4">
+            <div class="card">
+                <div class="inventory-header">
+                    <div>
+                        <span class="text-pink text-xs fw-bold">CONFIGURACIÓN DE INVENTARIO</span>
+                        <h3>Gestión de Boletos por Tipo y Aforo</h3>
+                    </div>
+                    <a href="form-evento.html" class="btn-submit" style="text-decoration: none;"><i class="fas fa-plus"></i> Nuevo Evento</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>TIPO DE BOLETO</th>
+                                <th>PRECIO UNITARIO</th>
+                                <th>VENDIDOS / CAPACIDAD</th>
+                                <th>CAPACIDAD VISUAL</th>
+                                <th>INGRESO GENERADO</th>
+                                <th>ESTADO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inventario-body">
+                            <tr><td colspan="7" class="text-sm text-light-gray celda-vacia">Cargando inventario...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<aside class="perfil-sidebar">
+    <div class="user-card" id="sidebar-user-card">
+        <div class="user-avatar"><i class="fas fa-user-tie"></i></div>
+        <div class="info-usuario">
+            <span class="nombre-usuario" id="sidebar-user-name">Organizador</span>
+            <span class="rol-usuario" id="sidebar-user-role">Organizador</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="panel-organizador.html" class="sidebar-item active"><i class="fas fa-chart-pie"></i> <span>Panel de Gestión</span></a>
+        <a href="form-evento.html" class="sidebar-item"><i class="fas fa-plus-circle"></i> <span>Crear Evento</span></a>
+        <a href="perfil-organizador.html" class="sidebar-item"><i class="fas fa-id-card"></i> <span>Mi Perfil</span></a>
+        <a href="index.html" class="sidebar-item"><i class="fas fa-compass"></i> <span>Explorar Catálogo</span></a>
+        <form id="sidebar-logout-form" class="form-cerrar-sesion">
+            <button type="submit" class="sidebar-item btn-cerrar-sesion"><i class="fas fa-sign-out-alt"></i> <span>Cerrar Sesión</span></button>
+        </form>
+    </nav>
+</aside>
+
+</body>
+</html>

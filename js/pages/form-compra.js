@@ -66,7 +66,7 @@ async function cargarCotizacionYEvento() {
             api.cotizarCompra({
                 eventoId: seleccion.eventoId,
                 tipoId: seleccion.tipoId,
-                asientos: seleccion.asientos,
+                asientos: serializarAsientos(seleccion.asientos),
                 cantidad: seleccion.cantidad
             })
         ]);
@@ -172,7 +172,7 @@ async function procesarPago(e) {
         const resultado = await api.crearCompra({
             eventoId: seleccion.eventoId,
             tipoId: seleccion.tipoId,
-            asientos: seleccion.asientos,
+            asientos: serializarAsientos(seleccion.asientos),
             cantidad: seleccion.cantidad,
             nombreCompleto: [nombre, primerApellido, segundoApellido].filter(Boolean).join(" "),
             email,
@@ -183,7 +183,8 @@ async function procesarPago(e) {
         clearInterval(intervaloTimer);
         sessionStorage.removeItem("konticket_seleccion_actual");
         sessionStorage.setItem("konticket_ultima_compra", JSON.stringify(resultado));
-        window.location.href = `confirmacion-pago.html?folio=${encodeURIComponent(resultado.folio || "")}`;
+        window.location.href = `confirmacion-pago.html?folio=${encodeURIComponent(resultado.folio || resultado.codigoPedido || "")}`;
+
     } catch (error) {
         mostrarError(error.message);
         btnPagar.disabled = false;
@@ -196,4 +197,13 @@ function mostrarError(msg) {
     errorBox.textContent = msg;
     errorBox.hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function serializarAsientos(asientos) {
+    if (!asientos) return null;
+    if (Array.isArray(asientos)) {
+        return asientos.length > 0 ? asientos.join(",") : null;
+    }
+    const texto = String(asientos).trim();
+    return texto.length > 0 ? texto : null;
 }

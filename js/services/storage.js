@@ -1,6 +1,19 @@
 const TOKEN_KEY = "konticket_jwt_token";
 const USER_KEY = "konticket_usuario";
 
+function extraerRol(authData) {
+    const rawRol =
+        authData.rol ??
+        authData.role ??
+        authData.usuario?.rol ??
+        authData.usuario?.role ??
+        (Array.isArray(authData.roles) ? authData.roles[0] : null) ??
+        (Array.isArray(authData.usuario?.roles) ? authData.usuario.roles[0] : null) ??
+        "ASISTENTE";
+
+    return String(rawRol).replace(/^ROLE_/i, "").toUpperCase();
+}
+
 export function guardarSesion(authData) {
     if (!authData) return;
     if (authData.token) {
@@ -9,8 +22,8 @@ export function guardarSesion(authData) {
     const usuario = {
         id: authData.id ?? authData.usuario?.id ?? null,
         nombre: authData.nombre ?? authData.usuario?.nombre ?? "",
-        email: authData.email ?? authData.usuario?.email ?? "",
-        rol: authData.rol ?? authData.usuario?.rol ?? "ASISTENTE"
+        email: authData.email ?? authData.usuario?.email ?? authData.correo ?? "",
+        rol: extraerRol(authData)
     };
     localStorage.setItem(USER_KEY, JSON.stringify(usuario));
 }

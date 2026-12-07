@@ -51,7 +51,7 @@ function inicializarControles() {
             zonaCodigo: zonaSeleccionada.codigo,
             zonaNombre: zonaSeleccionada.nombre,
             numerada: zonaSeleccionada.numerada,
-            asientos: zonaSeleccionada.numerada ? [...asientosSeleccionados] : [],
+            asientos: zonaSeleccionada.numerada ? asientosSeleccionados.join(",") : null,
             cantidad
         };
 
