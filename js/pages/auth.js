@@ -46,12 +46,12 @@ async function manejarRegistro(e) {
 
     const nombre = document.getElementById("nombre").value.trim();
     const apellidos = document.getElementById("apellidos")?.value.trim() || "";
-    const email = document.getElementById("email").value.trim();
+    const correo = document.getElementById("email").value.trim();
     const telefono = document.getElementById("telefono")?.value.trim() || "";
-    const password = document.getElementById("password").value;
+    const contrasenia = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword")?.value;
 
-    if (confirmPassword !== undefined && password !== confirmPassword) {
+    if (confirmPassword !== undefined && contrasenia !== confirmPassword) {
         errorBox.textContent = "Las contraseñas no coinciden.";
         errorBox.hidden = false;
         return;
@@ -61,7 +61,12 @@ async function manejarRegistro(e) {
 
     try {
         const nombreCompleto = apellidos ? `${nombre} ${apellidos}` : nombre;
-        const authData = await api.register({ nombre: nombreCompleto, email, telefono, password });
+        const authData = await api.register({
+            nombre: nombreCompleto,
+            correo,
+            telefono,
+            contrasenia
+        });
         guardarSesion(authData);
         window.location.href = "index.html";
     } catch (error) {

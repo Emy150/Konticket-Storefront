@@ -198,3 +198,9 @@
     background-color: #C5004E;
     transform: translateY(-1px);
 }
+
+.auth-guest-card[hidden],
+.user-card[hidden],
+.form-cerrar-sesion[hidden] {
+    display: none !important;
+}
