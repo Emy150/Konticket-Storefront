@@ -116,11 +116,17 @@ function pintarPanel(data) {
     // Select de eventos
     const select = document.getElementById("filtroEvento");
     const eventos = data.eventos || [];
+    // Select de eventos 
     select.innerHTML = `<option value="">${eventos.length ? "Todos mis eventos" : "Sin eventos registrados"}</option>` +
-        eventos.map(ev => `<option value="${ev.id}">${escapar(ev.nombre)} (${escapar(ev.fechaCorta || "")})</option>`).join("");
+        eventos.map(ev => {
+            const tag = ev.estadoEvento === "AGOTADO" ? " [AGOTADO]"
+                      : ev.estadoEvento === "CANCELADO" ? " [CANCELADO]" : "";
+            return `<option value="${ev.id}">${escapar(ev.nombre)} (${escapar(ev.fechaCorta || "")})${tag}</option>`;
+        }).join("");
     select.value = data.eventoSeleccionadoId ? String(data.eventoSeleccionadoId) : "";
     estado.eventoId = select.value;
 
+    
     const accionesBox = document.getElementById("acciones-evento-seleccionado");
     if (estado.eventoId) {
         accionesBox.hidden = false;
@@ -226,6 +232,14 @@ function pintarPanel(data) {
             }
         });
     });
+
+    const estadosPorEvento = Object.fromEntries(eventos.map(ev => [String(ev.id), ev.estadoEvento]));
+
+    tbody.innerHTML = inv.map(b => {
+        const pctB = Number(b.porcentaje || 0);
+        const estadoFinal = estadosPorEvento[String(b.eventoId)] === "AGOTADO" ? "AGOTADO" : b.estado;
+        const pillClass = estadoFinal === "AGOTADO" ? "pill-agotado" : (estadoFinal === "POCOS BOLETOS" ? "pill-pocos" : "pill-disponible");
+    })
 }
 
 function escapar(str) {

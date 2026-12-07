@@ -148,7 +148,10 @@ async function cargarEventoExistente(id) {
     document.getElementById("descripcion").value = ev.descripcion || "";
     document.getElementById("categoria").value = ev.categoria || "Música en Vivo / Festivales";
     document.getElementById("lugar").value = ev.lugar || "";
+    document.getElementById("recintoNombre").value = ev.recintoNombre || "";
+    document.getElementById("recintoDireccion").value = ev.recintoDireccion || "";
     document.getElementById("capacidad").value = ev.capacidad || "";
+    
     if (ev.fechaHoraEvento) {
         document.getElementById("fechaHoraEvento").value = ev.fechaHoraEvento.slice(0, 16);
     }
@@ -439,6 +442,8 @@ function actualizarResumen() {
         <div class="resumen-fila"><span>Categoría</span><strong>${escapar(document.getElementById("categoria").value)}</strong></div>
         <div class="resumen-fila"><span>Fecha</span><strong>${escapar((document.getElementById("fechaHoraEvento").value || "—").replace("T", " "))}</strong></div>
         <div class="resumen-fila"><span>Lugar</span><strong>${escapar(document.getElementById("lugar").value || "—")}</strong></div>
+        <div class="resumen-fila"><span>Recinto</span><strong>${escapar(document.getElementById("recintoNombre").value || "—")}</strong></div>
+        <div class="resumen-fila"><span>Dirección</span><strong>${escapar(document.getElementById("recintoDireccion").value || "—")}</strong></div>
         <div class="resumen-fila"><span>Modalidad</span><strong>${document.getElementById("modalidadAsientos").value === "NUMERADO" ? "Mapa Numerado" : "Entrada General"}</strong></div>
         <div class="resumen-fila"><span>Aforo asignado</span><strong>${aforoTotal.toLocaleString("es-MX")} boletos</strong></div>
         <div class="resumen-fila"><span>Proyección</span><strong>$${proyeccion.toLocaleString("es-MX")} MXN</strong></div>
@@ -462,6 +467,8 @@ async function enviarFormulario(e) {
     fd.append("descripcion", document.getElementById("descripcion").value.trim());
     fd.append("categoria", document.getElementById("categoria").value);
     fd.append("lugar", document.getElementById("lugar").value.trim());
+    fd.append("recintoNombre", document.getElementById("recintoNombre").value.trim());
+    fd.append("recintoDireccion", document.getElementById("recintoDireccion").value.trim());
     fd.append("fechaHoraEvento", document.getElementById("fechaHoraEvento").value);
     const cap = document.getElementById("capacidad").value;
     if (cap) fd.append("capacidad", cap);

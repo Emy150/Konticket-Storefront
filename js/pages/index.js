@@ -214,7 +214,10 @@ function irASlide(idx) {
 function crearTarjetaEvento(ev) {
     const disponibles = Number(ev.boletosDisponibles ?? ev.disponibles ?? 0);
     const capacidad = Number(ev.capacidadTotal ?? ev.capacidad ?? disponibles ?? 100);
-    const agotado = ev.agotado === true || disponibles <= 0;
+    const agotado = ev.agotado === true
+        || ev.disponible === false
+        || ev.estadoEvento === "AGOTADO"
+        || disponibles <= 0;
     const porcentaje = capacidad > 0 ? Math.min(100, Math.round(((capacidad - disponibles) / capacidad) * 100)) : 0;
     const pocos = !agotado && disponibles <= Math.max(10, capacidad * 0.15);
     const precioMin = ev.precioMinimo ?? ev.precioDesde ?? 0;

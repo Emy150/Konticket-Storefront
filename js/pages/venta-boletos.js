@@ -79,7 +79,13 @@ async function cargarEventoYOpciones() {
         ]);
 
         eventoActual = evento;
-        opcionesVenta = opcionesResp.opciones || opcionesResp || [];
+        const rawOpciones = opcionesResp.opciones || opcionesResp || [];
+        opcionesVenta = rawOpciones.map(z => ({
+            ...z,
+            enVenta: z.enVenta !== undefined
+                ? Boolean(z.enVenta)
+                : (z.tipoId != null && Number(z.disponibles || 0) > 0)
+        }));
         maximoPorCompra = opcionesResp.maximoPorCompra || 8;
         const usaMapa = Boolean(opcionesResp.usaMapa);
 
@@ -215,26 +221,49 @@ function seleccionarZona(codigo) {
 }
 
 function renderizarMatrizAsientos(zona, contenedor) {
-    const filas = zona.filas || 4;
-    const porFila = zona.asientosPorFila || 10;
-    const ocupados = new Set(Array.isArray(zona.ocupados) ? zona.ocupados : String(zona.ocupados || "").split(",").map(s => s.trim()));
+    const letrasFilas = Array.isArray(zona.filas)
+        ? zona.filas
+        : String(zona.filas || "A,B,C,D").split(",").map(s => s.trim()).filter(Boolean);
+    const porFila = Number(zona.asientosPorFila) || 10;
+    const ocupados = new Set(
+        Array.isArray(zona.ocupados)
+            ? zona.ocupados
+            : String(zona.ocupados || "").split(",").map(s => s.trim()).filter(Boolean)
+    );
+    const pasillos = new Set(
+        String(zona.pasillos || "")
+            .split(",")
+            .map(s => Number(s.trim()))
+            .filter(n => n > 0)
+    );
 
-    let html = `<div class="stage-indicator">▲ ESCENARIO ▲</div>`;
-    for (let f = 0; f < filas; f++) {
-        const letra = String.fromCharCode(65 + f);
-        html += `<div class="seat-row"><span class="row-label">${letra}</span>`;
+    let html = `<div class="stage-banner" style="width:100%; max-width:460px; text-align:center;">▲ ESCENARIO ▲</div>`;
+
+    letrasFilas.forEach((letra, idx) => {
+        const esFilaDestacada = idx === 0;
+        html += `<div class="seat-row"><span class="row-label ${esFilaDestacada ? "row-label-pink" : ""}">${letra}</span><div class="seat-group">`;
+
         for (let num = 1; num <= porFila; num++) {
             const codigoAsiento = `${letra}${num}`;
             const estaOcupado = ocupados.has(codigoAsiento);
-            html += `<button type="button" class="seat-btn ${estaOcupado ? "occupied" : "available"}"
-                        data-asiento="${codigoAsiento}" ${estaOcupado ? "disabled" : ""}>${num}</button>`;
+            const estaSeleccionado = asientosSeleccionados.includes(codigoAsiento);
+            const claseEstado = estaOcupado ? "occupied" : (estaSeleccionado ? "selected" : "available");
+
+            html += `<div class="seat ${claseEstado}" data-asiento="${codigoAsiento}">${num}</div>`;
+
+            // Si hay pasillo después de este número de asiento, cierra y abre otro .seat-group
+            if (pasillos.has(num) && num < porFila) {
+                html += `</div><div class="seat-group">`;
+            }
         }
-        html += `</div>`;
-    }
+
+        html += `</div><span class="row-label ${esFilaDestacada ? "row-label-pink" : ""}">${letra}</span></div>`;
+    });
+
     contenedor.innerHTML = html;
 
-    contenedor.querySelectorAll(".seat-btn.available").forEach(btn => {
-        btn.addEventListener("click", () => toggleAsiento(btn));
+    contenedor.querySelectorAll(".seat.available, .seat.selected").forEach(el => {
+        el.addEventListener("click", () => toggleAsiento(el));
     });
 }
 
