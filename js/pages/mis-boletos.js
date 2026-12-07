@@ -98,30 +98,35 @@ function renderizarTarjetasCompras(contenedor, lista, mensajeVacio) {
     const fmt = (n) => `$${Number(n || 0).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN`;
 
     contenedor.innerHTML = lista.map(c => {
+        const folio = c.folio || c.codigoPedido || "";
         const eventoId = c.evento?.id || c.eventoId;
         const nombreEvento = c.evento?.nombre || c.eventoNombre || "Evento Konticket";
-        const lugar = c.evento?.lugar || c.eventoLugar || "";
-        const fecha = c.evento?.fechaCompleta || c.eventoFecha || "";
-        const cantidad = c.cantidadBoletos || (c.boletosDigitales?.length) || 1;
+        const lugar = c.evento?.lugar || c.eventoLugar || "Recinto por confirmar";
+        const fecha = c.evento?.fechaCompleta || c.eventoFecha || "Fecha por confirmar";
+        const cantidad = c.cantidadBoletos || c.totalVendidos || (c.boletosDigitales?.length) || 1;
+        const total = c.totalPagado ?? c.montoTotal ?? c.total ?? 0;
+        const imgSrc = eventoId ? api.urlImagenEvento(eventoId) : "img/Logotipo_FullColor.svg";
+        const imgStyle = eventoId ? "" : 'style="object-fit: contain; padding: 24px;"';
 
         return `
             <article class="event-card-item">
                 <div class="card-thumb">
-                    <img src="${eventoId ? api.urlImagenEvento(eventoId) : "img/default-event.jpg"}" alt="${nombreEvento}" onerror="this.src='img/default-event.jpg'">
-                    <span class="badge-status badge-pink">${c.folio}</span>
+                    <img src="${imgSrc}" ${imgStyle} alt="${nombreEvento}"
+                        onerror="this.onerror=null; this.src='img/Logotipo_FullColor.svg'; this.style.objectFit='contain'; this.style.padding='24px';">
+                    <span class="badge-status badge-pink">${folio}</span>
                     <span class="badge-date">${cantidad} ${cantidad === 1 ? "boleto" : "boletos"}</span>
                 </div>
                 <div class="card-details">
                     <div class="card-category-row">
                         <span class="card-category">${c.seccion || c.zonaNombre || "GENERAL"}</span>
-                        <span class="card-organizer">${fmt(c.totalPagado || c.total)}</span>
+                        <span class="card-organizer">${fmt(total)}</span>
                     </div>
                     <h3 class="card-event-title">${nombreEvento}</h3>
                     <p class="card-venue">📅 ${fecha}</p>
                     <p class="card-venue">📍 ${lugar}</p>
                     <p class="card-venue">🪑 ${c.asientos || "Admisión General"}</p>
                     <div class="card-footer-action">
-                        <a href="confirmacion-pago.html?folio=${encodeURIComponent(c.folio)}" class="btn-action btn-dark">Ver Boletos y QR</a>
+                        <a href="confirmacion-pago.html?folio=${encodeURIComponent(folio)}" class="btn-action btn-dark">Ver Boletos y QR</a>
                     </div>
                 </div>
             </article>
