@@ -138,47 +138,77 @@ async function cargarCatalogo() {
 
 function renderizarSlider(destacados) {
     const section = document.getElementById("hero-section");
-    const container = document.getElementById("slides-container");
+    const radios = document.getElementById("slider-radios");
+    const track = document.getElementById("slides-container");
     const dots = document.getElementById("slider-dots");
-    if (!section || !container || !dots) return;
+    if (!section || !radios || !track || !dots) return;
 
+    const items = destacados.slice(0, 3);
     section.hidden = false;
-    container.innerHTML = destacados.map((ev, idx) => `
-        <div class="hero-slide ${idx === 0 ? "active" : ""}">
-            <img src="${api.urlImagenEvento(ev.id)}" alt="${escapar(ev.nombre)}" class="slide-bg" onerror="this.src='img/default-event.jpg'">
-            <div class="slide-overlay"></div>
-            <div class="slide-content">
-                <span class="slide-badge">${escapar(ev.categoria || "DESTACADO")}</span>
-                <h1 class="slide-title">${escapar(ev.nombre)}</h1>
-                <p class="slide-meta">📅 ${formatearFecha(ev.fecha)} • 📍 ${escapar(ev.lugar || "")}</p>
-                <a href="venta-boletos.html?id=${ev.id}" class="btn-slide-cta">Comprar Boletos ➔</a>
-            </div>
-        </div>
-    `).join("");
+    section.className = `hero-slider-section slider-${items.length}`;
 
-    dots.innerHTML = destacados.map((_, idx) =>
-        `<button type="button" class="dot-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}"></button>`
+    radios.innerHTML = items.map((_, idx) =>
+        `<input type="radio" name="hero-slider" id="slide-${idx + 1}" class="slider-radio" ${idx === 0 ? "checked" : ""}>`
+    ).join("");
+
+    track.innerHTML = items.map((ev) => {
+        const precioMin = ev.precioMinimo ?? ev.precioDesde ?? 0;
+        return `
+            <article class="event-card">
+                <img src="${api.urlImagenEvento(ev.id)}" alt="${escapar(ev.nombre)}" class="event-card-bg" onerror="this.style.display='none'">
+                <div class="event-card-content">
+                    <div class="card-top-bar">
+                        <div class="top-left-badges">
+                            <span class="badge badge-featured"><span class="dot"></span> DESTACADO</span>
+                            <span class="badge badge-glass">${escapar((ev.categoria || "EVENTO").toUpperCase())}</span>
+                        </div>
+                        <div class="top-right-badges">
+                            <span class="badge badge-glass">📍 <strong>${escapar(ev.lugar || "Por confirmar")}</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="card-main-info">
+                        <div class="event-meta">📅 ${formatearFecha(ev.fecha)}</div>
+                        <h2 class="event-title">${escapar(ev.nombre)}</h2>
+                        <p class="event-description">${escapar(ev.descripcion || "Adquiere tus boletos oficiales en Konticket con acceso garantizado.")}</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price-container">
+                            Boletos desde
+                            <span class="price-amount">$${Number(precioMin).toLocaleString("es-MX")} <small>MXN</small></span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="venta-boletos.html?id=${ev.id}" class="btn-buy">Comprar Boletos ➔</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    dots.innerHTML = items.map((_, idx) =>
+        `<label for="slide-${idx + 1}" class="dot-btn" data-idx="${idx}"></label>`
     ).join("");
 
     dots.querySelectorAll(".dot-btn").forEach(dot => {
         dot.addEventListener("click", () => irASlide(Number(dot.dataset.idx)));
     });
 
+    slideActual = 0;
     clearInterval(intervaloSlider);
-    if (destacados.length > 1) {
+    if (items.length > 1) {
         intervaloSlider = setInterval(() => {
-            irASlide((slideActual + 1) % destacados.length);
+            irASlide((slideActual + 1) % items.length);
         }, 5000);
     }
 }
 
 function irASlide(idx) {
-    const slides = document.querySelectorAll(".hero-slide");
-    const dots = document.querySelectorAll(".dot-btn");
-    if (!slides.length) return;
+    const radio = document.getElementById(`slide-${idx + 1}`);
+    if (!radio) return;
     slideActual = idx;
-    slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-    dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    radio.checked = true;
 }
 
 function crearTarjetaEvento(ev) {
@@ -200,7 +230,7 @@ function crearTarjetaEvento(ev) {
     return `
         <article class="event-card-item">
             <a href="venta-boletos.html?id=${ev.id}" class="card-thumb">
-                <img src="${api.urlImagenEvento(ev.id)}" alt="${escapar(ev.nombre)}" onerror="this.src='img/default-event.jpg'">
+                <img src="${api.urlImagenEvento(ev.id)}" alt="${escapar(ev.nombre)}" onerror="this.onerror=null; this.style.display='none'">
                 ${badgeEstado}
                 <span class="badge-date">${formatearFechaCorta(ev.fecha)}</span>
             </a>
